@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const ASSETS_DIR = path.join(ROOT, "assets");
+const DOCS_DIR = path.join(ROOT, "docs");
+const DATA_JSON_PATH = path.join(DOCS_DIR, "data.json");
 const README_PATH = path.join(ROOT, "README.md");
 
 const USERNAME = process.env.GITHUB_USERNAME || "amrsekilly";
@@ -13,6 +15,8 @@ const BLOG_FEED_URL = "https://amrsekilly.com/rss.xml";
 const YOUTUBE_FEED_URL =
   "https://www.youtube.com/feeds/videos.xml?channel_id=UCInuN4NHVohVFjaj8qMzXKw";
 const MAX_FEED_ITEMS = 3;
+const MAX_TOP_REPOS = 6;
+const MAX_BREAKDOWN_REPOS = 4;
 
 const MONTHS_SHORT = [
   "Jan",
@@ -79,7 +83,10 @@ function stripCdata(raw) {
 }
 
 function extractTag(block, tagName) {
-  const re = new RegExp(`<${tagName}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tagName}>`, "i");
+  const re = new RegExp(
+    `<${tagName}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tagName}>`,
+    "i"
+  );
   const match = block.match(re);
   return match ? decodeXmlEntities(stripCdata(match[1])) : "";
 }
@@ -128,6 +135,7 @@ async function fetchGitHubMetrics() {
   let followers = 0;
   let publicRepos = 0;
   let createdAt = "";
+  const allRepos = [];
 
   const repoQuery = `
     query ($login: String!, $cursor: String) {
@@ -148,8 +156,16 @@ async function fetchGitHubMetrics() {
             endCursor
           }
           nodes {
+            name
+            url
+            description
             stargazerCount
             forkCount
+            isFork
+            primaryLanguage {
+              name
+              color
+            }
           }
         }
       }
@@ -168,20 +184,46 @@ async function fetchGitHubMetrics() {
     for (const repo of user.repositories.nodes) {
       totalStars += repo.stargazerCount;
       totalForks += repo.forkCount;
+      allRepos.push(repo);
     }
 
     hasNextPage = user.repositories.pageInfo.hasNextPage;
     cursor = user.repositories.pageInfo.endCursor;
   }
 
+  const topRepos = allRepos
+    .filter((repo) => repo.stargazerCount > 0)
+    .sort((a, b) => {
+      if (b.stargazerCount !== a.stargazerCount) {
+        return b.stargazerCount - a.stargazerCount;
+      }
+      return b.forkCount - a.forkCount;
+    })
+    .slice(0, MAX_TOP_REPOS)
+    .map((repo) => ({
+      name: repo.name,
+      url: repo.url,
+      description: repo.description || "",
+      stars: repo.stargazerCount,
+      forks: repo.forkCount,
+      language: repo.primaryLanguage?.name || "",
+      languageColor: repo.primaryLanguage?.color || "",
+      isFork: Boolean(repo.isFork),
+    }));
+
   const sinceYear = new Date(createdAt).getUTCFullYear();
   const currentYear = new Date().getUTCFullYear();
 
   const yearAliases = [];
   for (let year = sinceYear; year <= currentYear; year++) {
-    yearAliases.push(
-      `y${year}: contributionsCollection(from: "${year}-01-01T00:00:00Z", to: "${year}-12-31T23:59:59Z") { contributionCalendar { totalContributions } }`
-    );
+    yearAliases.push(`y${year}: contributionsCollection(from: "${year}-01-01T00:00:00Z", to: "${year}-12-31T23:59:59Z") {
+      totalCommitContributions
+      totalPullRequestContributions
+      totalPullRequestReviewContributions
+      totalIssueContributions
+      restrictedContributionsCount
+      contributionCalendar { totalContributions }
+    }`);
   }
 
   const contribQuery = `
@@ -198,22 +240,31 @@ async function fetchGitHubMetrics() {
   let totalContributions = 0;
   const allYears = [];
   for (let year = sinceYear; year <= currentYear; year++) {
-    const count =
-      contribUser[`y${year}`]?.contributionCalendar?.totalContributions ?? 0;
-    totalContributions += count;
-    allYears.push({ year, count });
+    const col = contribUser[`y${year}`] || {};
+    const total = col.contributionCalendar?.totalContributions ?? 0;
+    totalContributions += total;
+    allYears.push({
+      year,
+      total,
+      commits: col.totalCommitContributions ?? 0,
+      prs: col.totalPullRequestContributions ?? 0,
+      reviews: col.totalPullRequestReviewContributions ?? 0,
+      issues: col.totalIssueContributions ?? 0,
+      restricted: col.restrictedContributionsCount ?? 0,
+    });
   }
 
   const startChartYear = Math.max(sinceYear, currentYear - 10);
   const chartYears = allYears.filter((entry) => entry.year >= startChartYear);
 
-  let peak = chartYears[0] || { year: currentYear, count: 0 };
+  let peak = chartYears[0] || { year: currentYear, total: 0 };
   for (const entry of chartYears) {
-    if (entry.count >= peak.count) {
+    if (entry.total >= peak.total) {
       peak = entry;
     }
   }
 
+  const now = new Date();
   return {
     sinceYear,
     currentYear,
@@ -222,9 +273,12 @@ async function fetchGitHubMetrics() {
     totalStars,
     totalForks,
     totalContributions,
+    allYears,
     chartYears,
-    peak,
-    updatedAt: formatFullDate(new Date()),
+    topRepos,
+    peak: { year: peak.year, count: peak.total },
+    updatedAt: formatFullDate(now),
+    updatedIso: now.toISOString(),
   };
 }
 
@@ -390,7 +444,7 @@ function renderSvg(metrics, themeName) {
   const plotWidth = plotRight - plotLeft;
   const plotHeight = plotBottom - plotTop;
 
-  const maxData = Math.max(...metrics.chartYears.map((d) => d.count), 0);
+  const maxData = Math.max(...metrics.chartYears.map((d) => d.total), 0);
   const yMax = niceCeiling(maxData);
   const yMid = Math.round(yMax / 2);
 
@@ -400,8 +454,8 @@ function renderSvg(metrics, themeName) {
       count === 1
         ? plotLeft + plotWidth / 2
         : plotLeft + (idx / (count - 1)) * plotWidth;
-    const y = plotBottom - (entry.count / yMax) * plotHeight;
-    return { x, y, year: entry.year, value: entry.count };
+    const y = plotBottom - (entry.total / yMax) * plotHeight;
+    return { x, y, year: entry.year, value: entry.total };
   });
 
   const linePath = buildMonotoneSplinePath(points, plotBottom);
@@ -471,6 +525,73 @@ function renderSvg(metrics, themeName) {
 `;
 }
 
+function formatYoY(current, previous) {
+  if (!previous || previous <= 0) return "—";
+  const pct = Math.round(((current - previous) / previous) * 100);
+  if (pct > 0) return `+${pct}%`;
+  return `${pct}%`;
+}
+
+function renderBreakdownHtml(metrics) {
+  const yearMap = new Map(metrics.allYears.map((y) => [y.year, y.total]));
+  const yearRows = [...metrics.chartYears]
+    .reverse()
+    .map((entry) => {
+      const prevTotal = yearMap.get(entry.year - 1);
+      const yoy = formatYoY(entry.total, prevTotal);
+      const isPeak = entry.year === metrics.peak.year;
+      const peakBadge = isPeak ? ` <sup>Peak</sup>` : "";
+      const url = `https://github.com/${USERNAME}?tab=overview&from=${entry.year}-01-01&to=${entry.year}-12-31`;
+      return `      <tr><td><a href="${escapeXml(url)}">${entry.year}</a>${peakBadge}</td><td align="right">${escapeXml(formatNumber(entry.total))}</td><td align="right">${escapeXml(yoy)}</td></tr>`;
+    })
+    .join("\n");
+
+  const breakdownRepos = metrics.topRepos
+    .filter((r) => r.name.toLowerCase() !== USERNAME.toLowerCase())
+    .slice(0, MAX_BREAKDOWN_REPOS);
+
+  const repoRows = breakdownRepos
+    .map((repo) => {
+      const lang = repo.language || "—";
+      return `      <tr><td><a href="${escapeXml(repo.url)}"><strong>${escapeXml(repo.name)}</strong></a></td><td>${escapeXml(lang)}</td><td align="right">${escapeXml(formatNumber(repo.stars))}</td><td align="right">${escapeXml(formatNumber(repo.forks))}</td></tr>`;
+    })
+    .join("\n");
+
+  const firstYear = metrics.chartYears[0]?.year ?? metrics.sinceYear;
+  const lastYear =
+    metrics.chartYears[metrics.chartYears.length - 1]?.year ??
+    metrics.currentYear;
+
+  return `<table>
+  <tr>
+    <th align="left">Annual Contributions (${firstYear}&#8211;${lastYear})</th>
+    <th align="left">Top Open-Source Repositories</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <table>
+        <thead>
+          <tr><th align="left">Year</th><th align="right">Contributions</th><th align="right">YoY</th></tr>
+        </thead>
+        <tbody>
+${yearRows}
+        </tbody>
+      </table>
+    </td>
+    <td valign="top">
+      <table>
+        <thead>
+          <tr><th align="left">Repository</th><th align="left">Language</th><th align="right">Stars</th><th align="right">Forks</th></tr>
+        </thead>
+        <tbody>
+${repoRows}
+        </tbody>
+      </table>
+    </td>
+  </tr>
+</table>`;
+}
+
 async function fetchRssItems(url, kind) {
   const res = await fetch(url, {
     headers: { "User-Agent": `${USERNAME}-profile-updater` },
@@ -488,8 +609,14 @@ async function fetchRssItems(url, kind) {
       const title = extractTag(block, "title");
       const link = extractTag(block, "link");
       const dateStr = extractTag(block, "pubDate");
+      const dateObj = new Date(dateStr);
       if (title && link) {
-        items.push({ title, link, date: new Date(dateStr) });
+        items.push({
+          title,
+          link,
+          date: Number.isNaN(dateObj.getTime()) ? "" : dateObj.toISOString(),
+          dateLabel: formatMonthYear(dateObj),
+        });
       }
     }
   } else {
@@ -499,20 +626,26 @@ async function fetchRssItems(url, kind) {
       const link = extractAtomLink(block);
       const dateStr =
         extractTag(block, "published") || extractTag(block, "updated");
+      const dateObj = new Date(dateStr);
       if (title && link) {
-        items.push({ title, link, date: new Date(dateStr) });
+        items.push({
+          title,
+          link,
+          date: Number.isNaN(dateObj.getTime()) ? "" : dateObj.toISOString(),
+          dateLabel: formatMonthYear(dateObj),
+        });
       }
     }
   }
 
   return items
-    .sort((a, b) => (b.date.getTime() || 0) - (a.date.getTime() || 0))
+    .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0))
     .slice(0, MAX_FEED_ITEMS);
 }
 
 function renderHtmlList(items) {
   const lines = items.map((item) => {
-    const dateLabel = formatMonthYear(item.date);
+    const dateLabel = item.dateLabel || formatMonthYear(item.date);
     const suffix = dateLabel
       ? ` <sub>${escapeXml(dateLabel).replaceAll(" ", "&#160;")}</sub>`
       : "";
@@ -527,7 +660,9 @@ function replaceSection(markdown, markerName, content) {
   const startIdx = markdown.indexOf(startTag);
   const endIdx = markdown.indexOf(endTag);
   if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
-    console.warn(`Markers ${startTag} / ${endTag} not found in README.md; skipping.`);
+    console.warn(
+      `Markers ${startTag} / ${endTag} not found in README.md; skipping.`
+    );
     return markdown;
   }
   const before = markdown.slice(0, startIdx + startTag.length);
@@ -535,8 +670,20 @@ function replaceSection(markdown, markerName, content) {
   return `${before}\n${content}\n${after}`;
 }
 
+async function readPreviousData() {
+  try {
+    const raw = await readFile(DATA_JSON_PATH, "utf8");
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
 async function main() {
   await mkdir(ASSETS_DIR, { recursive: true });
+  await mkdir(DOCS_DIR, { recursive: true });
+
+  const previousData = await readPreviousData();
 
   console.log(`Fetching GitHub metrics for ${USERNAME}...`);
   const metrics = await fetchGitHubMetrics();
@@ -544,7 +691,8 @@ async function main() {
     `Metrics: ${metrics.totalContributions} contributions (${metrics.sinceYear}-${metrics.currentYear}), ` +
       `${metrics.totalStars} stars, ${metrics.totalForks} forks, ` +
       `${metrics.followers} followers, ${metrics.publicRepos} public repos, ` +
-      `peak ${metrics.peak.count} in ${metrics.peak.year}`
+      `peak ${metrics.peak.count} in ${metrics.peak.year}, ` +
+      `${metrics.topRepos.length} top repos`
   );
 
   await writeFile(
@@ -562,9 +710,18 @@ async function main() {
   let readme = await readFile(README_PATH, "utf8");
   const originalReadme = readme;
 
+  readme = replaceSection(
+    readme,
+    "METRICS-BREAKDOWN",
+    renderBreakdownHtml(metrics)
+  );
+  console.log("Updated metrics breakdown section.");
+
+  let articles = previousData?.articles || [];
   try {
     const blogItems = await fetchRssItems(BLOG_FEED_URL, "blog");
     if (blogItems.length > 0) {
+      articles = blogItems;
       readme = replaceSection(readme, "BLOG-POSTS", renderHtmlList(blogItems));
       console.log(`Updated blog section (${blogItems.length} items).`);
     } else {
@@ -574,9 +731,11 @@ async function main() {
     console.warn(`Warning: failed to update blog feed: ${err.message}`);
   }
 
+  let videos = previousData?.videos || [];
   try {
     const ytItems = await fetchRssItems(YOUTUBE_FEED_URL, "youtube");
     if (ytItems.length > 0) {
+      videos = ytItems;
       readme = replaceSection(readme, "YOUTUBE-VIDEOS", renderHtmlList(ytItems));
       console.log(`Updated YouTube section (${ytItems.length} items).`);
     } else {
@@ -585,6 +744,33 @@ async function main() {
   } catch (err) {
     console.warn(`Warning: failed to update YouTube feed: ${err.message}`);
   }
+
+  const dashboardData = {
+    username: USERNAME,
+    sinceYear: metrics.sinceYear,
+    currentYear: metrics.currentYear,
+    updatedAt: metrics.updatedAt,
+    updatedIso: metrics.updatedIso,
+    summary: {
+      totalContributions: metrics.totalContributions,
+      totalStars: metrics.totalStars,
+      totalForks: metrics.totalForks,
+      followers: metrics.followers,
+      publicRepos: metrics.publicRepos,
+      peak: metrics.peak,
+    },
+    years: metrics.allYears,
+    topRepos: metrics.topRepos,
+    articles,
+    videos,
+  };
+
+  await writeFile(
+    DATA_JSON_PATH,
+    JSON.stringify(dashboardData, null, 2) + "\n",
+    "utf8"
+  );
+  console.log("Wrote docs/data.json");
 
   if (readme !== originalReadme) {
     await writeFile(README_PATH, readme, "utf8");

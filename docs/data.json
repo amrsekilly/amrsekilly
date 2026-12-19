@@ -1,0 +1,248 @@
+{
+  "username": "amrsekilly",
+  "sinceYear": 2013,
+  "currentYear": 2026,
+  "updatedAt": "Dec 19, 2026",
+  "updatedIso": "2026-12-19T13:18:42.453Z",
+  "summary": {
+    "totalContributions": 6975,
+    "totalStars": 219,
+    "totalForks": 69,
+    "followers": 279,
+    "publicRepos": 229,
+    "peak": {
+      "year": 2019,
+      "count": 1240
+    }
+  },
+  "years": [
+    {
+      "year": 2013,
+      "total": 1,
+      "commits": 0,
+      "prs": 0,
+      "reviews": 0,
+      "issues": 0,
+      "restricted": 0
+    },
+    {
+      "year": 2014,
+      "total": 1,
+      "commits": 0,
+      "prs": 0,
+      "reviews": 0,
+      "issues": 0,
+      "restricted": 0
+    },
+    {
+      "year": 2015,
+      "total": 852,
+      "commits": 765,
+      "prs": 1,
+      "reviews": 0,
+      "issues": 0,
+      "restricted": 5
+    },
+    {
+      "year": 2016,
+      "total": 798,
+      "commits": 468,
+      "prs": 5,
+      "reviews": 0,
+      "issues": 4,
+      "restricted": 283
+    },
+    {
+      "year": 2017,
+      "total": 946,
+      "commits": 293,
+      "prs": 6,
+      "reviews": 0,
+      "issues": 1,
+      "restricted": 606
+    },
+    {
+      "year": 2018,
+      "total": 840,
+      "commits": 281,
+      "prs": 0,
+      "reviews": 0,
+      "issues": 0,
+      "restricted": 545
+    },
+    {
+      "year": 2019,
+      "total": 1240,
+      "commits": 177,
+      "prs": 18,
+      "reviews": 1,
+      "issues": 35,
+      "restricted": 1000
+    },
+    {
+      "year": 2020,
+      "total": 110,
+      "commits": 8,
+      "prs": 2,
+      "reviews": 0,
+      "issues": 11,
+      "restricted": 60
+    },
+    {
+      "year": 2021,
+      "total": 221,
+      "commits": 32,
+      "prs": 0,
+      "reviews": 0,
+      "issues": 0,
+      "restricted": 181
+    },
+    {
+      "year": 2022,
+      "total": 680,
+      "commits": 39,
+      "prs": 1,
+      "reviews": 1,
+      "issues": 0,
+      "restricted": 633
+    },
+    {
+      "year": 2023,
+      "total": 435,
+      "commits": 1,
+      "prs": 0,
+      "reviews": 0,
+      "issues": 0,
+      "restricted": 432
+    },
+    {
+      "year": 2024,
+      "total": 445,
+      "commits": 0,
+      "prs": 0,
+      "reviews": 1,
+      "issues": 0,
+      "restricted": 444
+    },
+    {
+      "year": 2025,
+      "total": 295,
+      "commits": 7,
+      "prs": 0,
+      "reviews": 0,
+      "issues": 0,
+      "restricted": 287
+    },
+    {
+      "year": 2026,
+      "total": 111,
+      "commits": 5,
+      "prs": 0,
+      "reviews": 0,
+      "issues": 0,
+      "restricted": 105
+    }
+  ],
+  "topRepos": [
+    {
+      "name": "33-js-concepts",
+      "url": "https://github.com/amrsekilly/33-js-concepts",
+      "description": "JavaScript ٣٣ مفهوم يجب أن يعرفهم كل مطور 📜",
+      "stars": 139,
+      "forks": 41,
+      "language": "JavaScript",
+      "languageColor": "#f1e05a",
+      "isFork": true
+    },
+    {
+      "name": "amr-elsekilly-resume-template",
+      "url": "https://github.com/amrsekilly/amr-elsekilly-resume-template",
+      "description": "A free LaTeX resume template for developers, created as a giveaway for my YouTube channel 🎁",
+      "stars": 8,
+      "forks": 2,
+      "language": "TeX",
+      "languageColor": "#3D6117",
+      "isFork": false
+    },
+    {
+      "name": "amrsekilly",
+      "url": "https://github.com/amrsekilly/amrsekilly",
+      "description": "My personal Bio 👋",
+      "stars": 3,
+      "forks": 2,
+      "language": "JavaScript",
+      "languageColor": "#f1e05a",
+      "isFork": false
+    },
+    {
+      "name": "procontroll",
+      "url": "https://github.com/amrsekilly/procontroll",
+      "description": "procontroll library, I had a copy of it and it's no longer available online on it's original website http://creativecomputing.cc/p5libs/procontroll",
+      "stars": 3,
+      "forks": 1,
+      "language": "Java",
+      "languageColor": "#b07219",
+      "isFork": false
+    },
+    {
+      "name": "restaurant-table-resercation-app",
+      "url": "https://github.com/amrsekilly/restaurant-table-resercation-app",
+      "description": "React Native app for restaurant table reservation",
+      "stars": 3,
+      "forks": 1,
+      "language": "JavaScript",
+      "languageColor": "#f1e05a",
+      "isFork": false
+    },
+    {
+      "name": "FundamentalsOfDigitalImageAndVideoProcessing",
+      "url": "https://github.com/amrsekilly/FundamentalsOfDigitalImageAndVideoProcessing",
+      "description": "My work for the MOOC Fundamentals of Digital Image and Video Processing",
+      "stars": 3,
+      "forks": 0,
+      "language": "MATLAB",
+      "languageColor": "#e16737",
+      "isFork": false
+    }
+  ],
+  "articles": [
+    {
+      "title": "Leveraging React Helmet to Boost the SEO Score for Your React Single Page Applications",
+      "link": "https://amrsekilly.com/Leveraging-React-Helmet-to-Boost-the-SEO-Score-for-Your-React-Single-Page-Applications",
+      "date": "2023-06-14T00:00:00.000Z",
+      "dateLabel": "Jun 2023"
+    },
+    {
+      "title": "My Desk Setup",
+      "link": "https://amrsekilly.com/My-Desk-Setup",
+      "date": "2022-03-18T00:00:00.000Z",
+      "dateLabel": "Mar 2022"
+    },
+    {
+      "title": "Sending asynchronous requests after leaving a page",
+      "link": "https://amrsekilly.com/Sending-asynchronous-requests-after-leaving-a-page",
+      "date": "2021-11-28T00:00:00.000Z",
+      "dateLabel": "Nov 2021"
+    }
+  ],
+  "videos": [
+    {
+      "title": "ازاي تعدي امتحان AWS Associate Developer Certificate",
+      "link": "https://www.youtube.com/watch?v=DfuKwMjTcgQ",
+      "date": "2023-03-07T17:52:08.000Z",
+      "dateLabel": "Mar 2023"
+    },
+    {
+      "title": "Recursive Components in React",
+      "link": "https://www.youtube.com/watch?v=ZWd1Q0w5TGY",
+      "date": "2022-11-21T22:43:57.000Z",
+      "dateLabel": "Nov 2022"
+    },
+    {
+      "title": "إزاي تكسب ثقة الناس فشركتك As a software engineer",
+      "link": "https://www.youtube.com/shorts/7oxz0mOYceE",
+      "date": "2022-11-19T18:54:17.000Z",
+      "dateLabel": "Nov 2022"
+    }
+  ]
+}

@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amr Elsekilly · GitHub Engineering Footprint</title>
+    <meta
+      name="description"
+      content="Interactive GitHub engineering footprint, multi-year contribution analytics, top repositories, and latest writing by Amr Elsekilly."
+    />
+    <style>
+      :root {
+        --bg: #f6f8fa;
+        --surface: #ffffff;
+        --surface-subtle: #f6f8fa;
+        --border: #d0d7de;
+        --divider: #e5e7eb;
+        --grid: #e5e7eb;
+        --text-primary: #1f2328;
+        --text-secondary: #656d76;
+        --text-muted: #8c959f;
+        --accent: #0969da;
+        --accent-soft: rgba(9, 105, 218, 0.12);
+        --grad-top: 0.18;
+        --grad-bottom: 0;
+        --positive-bg: rgba(26, 127, 55, 0.1);
+        --positive-text: #1a7f37;
+        --negative-bg: rgba(207, 34, 46, 0.08);
+        --negative-text: #cf222e;
+        --shadow: 0 1px 3px rgba(31, 35, 40, 0.04);
+        --tooltip-shadow: 0 8px 24px rgba(31, 35, 40, 0.12);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #010409;
+          --surface: #0d1117;
+          --surface-subtle: #161b22;
+          --border: #30363d;
+          --divider: #21262d;
+          --grid: #21262d;
+          --text-primary: #e6edf3;
+          --text-secondary: #8b949e;
+          --text-muted: #6e7681;
+          --accent: #58a6ff;
+          --accent-soft: rgba(88, 166, 255, 0.16);
+          --grad-top: 0.24;
+          --grad-bottom: 0;
+          --positive-bg: rgba(63, 185, 80, 0.14);
+          --positive-text: #3fb950;
+          --negative-bg: rgba(248, 81, 73, 0.14);
+          --negative-text: #f85149;
+          --shadow: 0 1px 3px rgba(1, 4, 9, 0.4);
+          --tooltip-shadow: 0 8px 24px rgba(1, 4, 9, 0.65);
+        }
+      }
+
+      :root[data-theme="dark"] {
+        --bg: #010409;
+        --surface: #0d1117;
+        --surface-subtle: #161b22;
+        --border: #30363d;
+        --divider: #21262d;
+        --grid: #21262d;
+        --text-primary: #e6edf3;
+        --text-secondary: #8b949e;
+        --text-muted: #6e7681;
+        --accent: #58a6ff;
+        --accent-soft: rgba(88, 166, 255, 0.16);
+        --grad-top: 0.24;
+        --grad-bottom: 0;
+        --positive-bg: rgba(63, 185, 80, 0.14);
+        --positive-text: #3fb950;
+        --negative-bg: rgba(248, 81, 73, 0.14);
+        --negative-text: #f85149;
+        --shadow: 0 1px 3px rgba(1, 4, 9, 0.4);
+        --tooltip-shadow: 0 8px 24px rgba(1, 4, 9, 0.65);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text-primary);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans",
+          Helvetica, Arial, sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 32px 20px 48px;
+      }
+
+      /* Header */
+      .header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .identity {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .identity-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .identity h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .handle-pill {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 2px 10px;
+      }
+
+      .subtitle {
+        margin: 0;
+        font-size: 13px;
+        color: var(--text-secondary);
+        letter-spacing: 0.02em;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .nav-link {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        padding: 6px 10px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--text-primary);
+        background: var(--surface);
+        border-color: var(--border);
+        text-decoration: none;
+      }
+
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-primary);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 6px 11px;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+
+      .theme-toggle:hover {
+        border-color: var(--accent);
+      }
+
+      /* Card Base */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+      }
+
+      /* KPI Row */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        margin-bottom: 18px;
+        overflow: hidden;
+      }
+
+      .kpi-tile {
+        padding: 18px 20px;
+        text-align: center;
+        position: relative;
+      }
+
+      .kpi-tile + .kpi-tile::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 18px;
+        bottom: 18px;
+        width: 1px;
+        background: var(--divider);
+      }
+
+      .kpi-label {
+        font-size: 10.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+      }
+
+      .kpi-value {
+        margin-top: 6px;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .kpi-sub {
+        margin-top: 2px;
+        font-size: 11.5px;
+        color: var(--text-muted);
+      }
+
+      /* Chart Card */
+      .chart-card {
+        padding: 20px 24px 18px;
+        margin-bottom: 24px;
+      }
+
+      .chart-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .chart-title-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .chart-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .chart-meta {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .range-group {
+        display: inline-flex;
+        padding: 3px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        gap: 2px;
+      }
+
+      .range-btn {
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        background: transparent;
+        border: none;
+        border-radius: 6px;
+        padding: 5px 12px;
+        cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .range-btn:hover {
+        color: var(--text-primary);
+      }
+
+      .range-btn.active {
+        background: var(--surface);
+        color: var(--text-primary);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      }
+
+      .chart-stage {
+        position: relative;
+        outline: none;
+        border-radius: 8px;
+      }
+
+      .chart-stage:focus-visible {
+        box-shadow: 0 0 0 2px var(--accent);
+      }
+
+      .chart-stage svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: pan-y;
+      }
+
+      /* Floating Tooltip */
+      .tooltip {
+        position: absolute;
+        top: 12px;
+        left: 0;
+        min-width: 196px;
+        padding: 10px 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        box-shadow: var(--tooltip-shadow);
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(4px);
+        transition: opacity 0.12s ease, transform 0.12s ease;
+        z-index: 10;
+      }
+
+      .tooltip.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .tooltip-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+
+      .tooltip-year {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .peak-badge {
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 1px 6px;
+        border-radius: 999px;
+      }
+
+      .tooltip-total-row {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .tooltip-total {
+        font-size: 18px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .yoy-pill {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 1px 6px;
+        border-radius: 999px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .yoy-pill.pos {
+        color: var(--positive-text);
+        background: var(--positive-bg);
+      }
+
+      .yoy-pill.neg {
+        color: var(--negative-text);
+        background: var(--negative-bg);
+      }
+
+      .yoy-pill.flat {
+        color: var(--text-muted);
+        background: var(--surface-subtle);
+      }
+
+      .tooltip-breakdown {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 2px 12px;
+        padding-top: 6px;
+        border-top: 1px solid var(--divider);
+        font-size: 11px;
+        color: var(--text-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .tooltip-breakdown span:nth-child(even) {
+        color: var(--text-primary);
+        font-weight: 600;
+        text-align: right;
+      }
+
+      /* Hint / Pinned Detail Bar */
+      .detail-hint {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--divider);
+        font-size: 12px;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .detail-bar {
+        margin-top: 12px;
+        padding: 14px 16px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .detail-bar-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .detail-title-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .detail-title {
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .detail-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .detail-link {
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .clear-btn {
+        font-family: inherit;
+        font-size: 14px;
+        line-height: 1;
+        color: var(--text-secondary);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        width: 24px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .clear-btn:hover {
+        color: var(--text-primary);
+        border-color: var(--accent);
+      }
+
+      .detail-metrics {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .detail-stat {
+        background: var(--surface);
+        border: 1px solid var(--divider);
+        border-radius: 8px;
+        padding: 8px 10px;
+      }
+
+      .detail-stat-label {
+        font-size: 10.5px;
+        color: var(--text-secondary);
+      }
+
+      .detail-stat-value {
+        margin-top: 2px;
+        font-size: 15px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Section Headings */
+      .section-heading {
+        margin: 0 0 12px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      /* Top Repos Grid */
+      .repos-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 26px;
+      }
+
+      .repo-card {
+        padding: 16px 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        transition: border-color 0.15s ease;
+      }
+
+      .repo-card:hover {
+        border-color: var(--accent);
+      }
+
+      .repo-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .repo-name {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .fork-pill {
+        font-size: 10.5px;
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0 7px;
+      }
+
+      .repo-desc {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--text-secondary);
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .repo-meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 12px;
+        color: var(--text-secondary);
+      }
+
+      .lang-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .lang-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      /* Content Grid */
+      .content-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+
+      .content-card {
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .content-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .content-card-head a {
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .content-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .content-item {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--divider);
+      }
+
+      .content-item:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .content-item a {
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+
+      .content-date {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .footer {
+        text-align: center;
+        font-size: 12px;
+        color: var(--text-muted);
+        padding-top: 8px;
+      }
+
+      .status-box {
+        padding: 28px;
+        text-align: center;
+        color: var(--text-secondary);
+        font-size: 14px;
+      }
+
+      @media (max-width: 720px) {
+        .container {
+          padding: 20px 14px 36px;
+        }
+        .kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .kpi-tile:nth-child(3)::before {
+          display: none;
+        }
+        .kpi-tile:nth-child(n + 3) {
+          border-top: 1px solid var(--divider);
+        }
+        .detail-metrics {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .repos-grid,
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="identity">
+          <div class="identity-row">
+            <h1>Amr Elsekilly</h1>
+            <span class="handle-pill" id="handlePill">@amrsekilly</span>
+          </div>
+          <p class="subtitle" id="subtitleText">
+            Engineering Footprint &middot; Loading&hellip;
+          </p>
+        </div>
+        <nav class="nav" aria-label="Profile links">
+          <a class="nav-link" href="https://github.com/amrsekilly">&larr; GitHub Profile</a>
+          <a class="nav-link" href="https://amrsekilly.com">Blog</a>
+          <a class="nav-link" href="https://www.youtube.com/@AmrSekilly">YouTube</a>
+          <a class="nav-link" href="https://www.linkedin.com/in/amrsekilly/">LinkedIn</a>
+          <button
+            type="button"
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle color theme"
+          >
+            <span id="themeIcon" aria-hidden="true"></span>
+            <span id="themeLabel">Theme</span>
+          </button>
+        </nav>
+      </header>
+
+      <div id="app">
+        <div class="card status-box">Loading engineering footprint data&hellip;</div>
+      </div>
+
+      <footer class="footer" id="footerText">
+        Powered by GitHub Actions
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        const STORAGE_KEY = "amr-footprint-theme";
+        const root = document.documentElement;
+        const themeToggle = document.getElementById("themeToggle");
+        const themeIcon = document.getElementById("themeIcon");
+        const themeLabel = document.getElementById("themeLabel");
+
+        function getSystemTheme() {
+          return window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+
+        function getActiveTheme() {
+          return root.getAttribute("data-theme") || getSystemTheme();
+        }
+
+        function updateThemeButton() {
+          const active = getActiveTheme();
+          if (active === "dark") {
+            themeIcon.innerHTML =
+              '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+            themeLabel.textContent = "Light";
+          } else {
+            themeIcon.innerHTML =
+              '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+            themeLabel.textContent = "Dark";
+          }
+        }
+
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === "light" || saved === "dark") {
+            root.setAttribute("data-theme", saved);
+          }
+        } catch {}
+        updateThemeButton();
+
+        themeToggle.addEventListener("click", function () {
+          const next = getActiveTheme() === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try {
+            localStorage.setItem(STORAGE_KEY, next);
+          } catch {}
+          updateThemeButton();
+        });
+
+        function esc(str) {
+          return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+        }
+
+        function fmt(n) {
+          return Number(n || 0).toLocaleString("en-US");
+        }
+
+        function niceCeiling(maxValue) {
+          if (maxValue <= 0) return 100;
+          const halfTarget = maxValue / 2;
+          const magnitude = Math.pow(10, Math.floor(Math.log10(halfTarget)));
+          const normalized = halfTarget / magnitude;
+          let step;
+          if (normalized <= 1) step = 1 * magnitude;
+          else if (normalized <= 2) step = 2 * magnitude;
+          else if (normalized <= 2.5) step = 2.5 * magnitude;
+          else if (normalized <= 5) step = 5 * magnitude;
+          else if (normalized <= 7.5) step = 7.5 * magnitude;
+          else step = 10 * magnitude;
+          return Math.ceil(step * 2);
+        }
+
+        function buildMonotoneSplinePath(points, yFloor) {
+          const n = points.length;
+          if (n === 0) return "";
+          if (n === 1)
+            return `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+          const dx = [];
+          const dy = [];
+          const slopes = [];
+          for (let i = 0; i < n - 1; i++) {
+            dx.push(points[i + 1].x - points[i].x);
+            dy.push(points[i + 1].y - points[i].y);
+            slopes.push(dy[i] / dx[i]);
+          }
+          const tangents = new Array(n);
+          tangents[0] = slopes[0];
+          tangents[n - 1] = slopes[n - 2];
+          for (let i = 1; i < n - 1; i++) {
+            tangents[i] =
+              slopes[i - 1] * slopes[i] <= 0
+                ? 0
+                : (slopes[i - 1] + slopes[i]) / 2;
+          }
+          for (let i = 0; i < n - 1; i++) {
+            if (Math.abs(slopes[i]) < 1e-6) {
+              tangents[i] = 0;
+              tangents[i + 1] = 0;
+            } else {
+              const a = tangents[i] / slopes[i];
+              const b = tangents[i + 1] / slopes[i];
+              const h = Math.hypot(a, b);
+              if (h > 3) {
+                const t = 3 / h;
+                tangents[i] = t * a * slopes[i];
+                tangents[i + 1] = t * b * slopes[i];
+              }
+            }
+          }
+          let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+          for (let i = 0; i < n - 1; i++) {
+            const p0 = points[i];
+            const p1 = points[i + 1];
+            const seg = dx[i] / 3;
+            const cp1x = p0.x + seg;
+            const cp1y = Math.min(yFloor, p0.y + tangents[i] * seg);
+            const cp2x = p1.x - seg;
+            const cp2y = Math.min(yFloor, p1.y - tangents[i + 1] * seg);
+            d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+          }
+          return d;
+        }
+
+        function computeYoY(current, previous) {
+          if (previous == null || previous <= 0) {
+            return { text: "—", cls: "flat" };
+          }
+          const pct = Math.round(((current - previous) / previous) * 100);
+          if (pct > 0) return { text: `+${pct}% YoY`, cls: "pos" };
+          if (pct < 0) return { text: `${pct}% YoY`, cls: "neg" };
+          return { text: "0% YoY", cls: "flat" };
+        }
+
+        function renderApp(data) {
+          const app = document.getElementById("app");
+          document.getElementById("handlePill").textContent =
+            "@" + (data.username || "amrsekilly");
+          document.getElementById("subtitleText").textContent =
+            `Engineering Footprint · ${data.sinceYear}–${data.currentYear}`;
+          document.getElementById("footerText").textContent =
+            `Last synced ${data.updatedAt} · Powered by GitHub Actions`;
+
+          const allYears = Array.isArray(data.years) ? data.years : [];
+          const yearLookup = new Map(allYears.map((y) => [y.year, y]));
+          const start10 = Math.max(data.sinceYear, data.currentYear - 10);
+
+          let range = "10y"; // "10y" | "all"
+          let hoveredIndex = null;
+          let pinnedYear = null;
+          let chartPoints = [];
+
+          app.innerHTML = `
+            <section class="card kpi-grid" aria-label="Key GitHub metrics">
+              <div class="kpi-tile">
+                <div class="kpi-label">Contributions</div>
+                <div class="kpi-value" id="kpiContrib">${fmt(data.summary.totalContributions)}</div>
+                <div class="kpi-sub" id="kpiContribSub">Since ${esc(data.sinceYear)}</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-label">Stars</div>
+                <div class="kpi-value">${fmt(data.summary.totalStars)}</div>
+                <div class="kpi-sub">Across open source</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-label">Forks</div>
+                <div class="kpi-value">${fmt(data.summary.totalForks)}</div>
+                <div class="kpi-sub">Community reuse</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-label">Followers</div>
+                <div class="kpi-value">${fmt(data.summary.followers)}</div>
+                <div class="kpi-sub">${fmt(data.summary.publicRepos)} public repos</div>
+              </div>
+            </section>
+
+            <section class="card chart-card" aria-label="Annual contributions chart">
+              <div class="chart-header">
+                <div class="chart-title-wrap">
+                  <h2 class="chart-title" id="chartTitle">Annual Contributions</h2>
+                  <div class="chart-meta" id="chartMeta"></div>
+                </div>
+                <div class="range-group" role="tablist" aria-label="Year range">
+                  <button type="button" class="range-btn active" data-range="10y" role="tab" aria-selected="true">Last 10 Years</button>
+                  <button type="button" class="range-btn" data-range="all" role="tab" aria-selected="false">All Time (${esc(data.sinceYear)}–${esc(data.currentYear)})</button>
+                </div>
+              </div>
+
+              <div class="chart-stage" id="chartStage" tabindex="0" aria-label="Interactive annual contributions chart. Use left and right arrow keys to explore years.">
+                <svg id="chartSvg" viewBox="0 0 880 280" role="img" aria-label="Annual GitHub contributions"></svg>
+                <div class="tooltip" id="chartTooltip" aria-hidden="true"></div>
+              </div>
+
+              <div id="detailContainer"></div>
+            </section>
+
+            <h2 class="section-heading">Top Open-Source Repositories</h2>
+            <section class="repos-grid" id="reposGrid"></section>
+
+            <h2 class="section-heading">Latest Writing &amp; Videos</h2>
+            <section class="content-grid">
+              <div class="card content-card">
+                <div class="content-card-head">
+                  <span>&#9997;&#65039; Latest Articles</span>
+                  <a href="https://amrsekilly.com">All articles &rarr;</a>
+                </div>
+                <ul class="content-list" id="articlesList"></ul>
+              </div>
+              <div class="card content-card">
+                <div class="content-card-head">
+                  <span>&#127916; Latest Videos</span>
+                  <a href="https://www.youtube.com/@AmrSekilly">All videos &rarr;</a>
+                </div>
+                <ul class="content-list" id="videosList"></ul>
+              </div>
+            </section>
+          `;
+
+          // Populate repos
+          const reposGrid = document.getElementById("reposGrid");
+          reposGrid.innerHTML = (data.topRepos || [])
+            .map((repo) => {
+              const langHtml = repo.language
+                ? `<span class="lang-wrap"><span class="lang-dot" style="background:${esc(repo.languageColor || "#8c959f")}"></span>${esc(repo.language)}</span>`
+                : "";
+              const forkBadge = repo.isFork
+                ? `<span class="fork-pill">fork</span>`
+                : "";
+              return `
+                <article class="card repo-card">
+                  <div>
+                    <div class="repo-top">
+                      <a class="repo-name" href="${esc(repo.url)}">${esc(repo.name)}</a>
+                      ${forkBadge}
+                    </div>
+                    <p class="repo-desc">${esc(repo.description || "Open-source repository")}</p>
+                  </div>
+                  <div class="repo-meta">
+                    ${langHtml}
+                    <span>&#9733; ${fmt(repo.stars)}</span>
+                    <span>&#9095; ${fmt(repo.forks)}</span>
+                  </div>
+                </article>
+              `;
+            })
+            .join("");
+
+          function renderFeedList(elId, items) {
+            const el = document.getElementById(elId);
+            if (!items || items.length === 0) {
+              el.innerHTML = `<li class="content-item"><span class="content-date">No items available.</span></li>`;
+              return;
+            }
+            el.innerHTML = items
+              .map(
+                (item) => `
+                <li class="content-item">
+                  <a dir="auto" href="${esc(item.link)}">${esc(item.title)}</a>
+                  <span class="content-date">${esc(item.dateLabel || "")}</span>
+                </li>
+              `
+              )
+              .join("");
+          }
+          renderFeedList("articlesList", data.articles);
+          renderFeedList("videosList", data.videos);
+
+          const svg = document.getElementById("chartSvg");
+          const stage = document.getElementById("chartStage");
+          const tooltip = document.getElementById("chartTooltip");
+          const detailContainer = document.getElementById("detailContainer");
+          const chartTitle = document.getElementById("chartTitle");
+          const chartMeta = document.getElementById("chartMeta");
+          const kpiContrib = document.getElementById("kpiContrib");
+          const kpiContribSub = document.getElementById("kpiContribSub");
+
+          const W = 880;
+          const H = 280;
+          const plotLeft = 56;
+          const plotRight = 852;
+          const plotTop = 28;
+          const plotBottom = 236;
+          const plotWidth = plotRight - plotLeft;
+          const plotHeight = plotBottom - plotTop;
+
+          function getVisibleYears() {
+            return range === "10y"
+              ? allYears.filter((y) => y.year >= start10)
+              : allYears;
+          }
+
+          function getPeak(series) {
+            if (!series.length) return { year: data.currentYear, total: 0 };
+            return series.reduce(
+              (best, curr) => (curr.total >= best.total ? curr : best),
+              series[0]
+            );
+          }
+
+          function renderDetailBar() {
+            if (pinnedYear === null || !yearLookup.has(pinnedYear)) {
+              detailContainer.innerHTML = `
+                <div class="detail-hint">
+                  <span>Hover to inspect &middot; Click a year to pin breakdown &middot; Arrow keys supported</span>
+                  <span>Peak: <strong>${fmt(getPeak(getVisibleYears()).total)}</strong> (${getPeak(getVisibleYears()).year})</span>
+                </div>
+              `;
+              return;
+            }
+            const entry = yearLookup.get(pinnedYear);
+            const prev = yearLookup.get(entry.year - 1);
+            const yoy = computeYoY(entry.total, prev ? prev.total : null);
+            const peak = getPeak(getVisibleYears());
+            const isPeak = entry.year === peak.year;
+            const ghUrl = `https://github.com/${encodeURIComponent(data.username)}?tab=overview&from=${entry.year}-01-01&to=${entry.year}-12-31`;
+
+            detailContainer.innerHTML = `
+              <div class="detail-bar">
+                <div class="detail-bar-top">
+                  <div class="detail-title-row">
+                    <span class="detail-title">${entry.year}: ${fmt(entry.total)} contributions</span>
+                    ${isPeak ? '<span class="peak-badge">Peak</span>' : ""}
+                    <span class="yoy-pill ${yoy.cls}">${esc(yoy.text)}</span>
+                  </div>
+                  <div class="detail-actions">
+                    <a class="detail-link" href="${esc(ghUrl)}">View ${entry.year} on GitHub &nearr;</a>
+                    <button type="button" class="clear-btn" id="clearPinBtn" aria-label="Clear selected year">&times;</button>
+                  </div>
+                </div>
+                <div class="detail-metrics">
+                  <div class="detail-stat">
+                    <div class="detail-stat-label">Commits</div>
+                    <div class="detail-stat-value">${fmt(entry.commits)}</div>
+                  </div>
+                  <div class="detail-stat">
+                    <div class="detail-stat-label">Pull Requests</div>
+                    <div class="detail-stat-value">${fmt(entry.prs)}</div>
+                  </div>
+                  <div class="detail-stat">
+                    <div class="detail-stat-label">Code Reviews</div>
+                    <div class="detail-stat-value">${fmt(entry.reviews)}</div>
+                  </div>
+                  <div class="detail-stat">
+                    <div class="detail-stat-label">Issues</div>
+                    <div class="detail-stat-value">${fmt(entry.issues)}</div>
+                  </div>
+                  <div class="detail-stat">
+                    <div class="detail-stat-label">Private / Other</div>
+                    <div class="detail-stat-value">${fmt(entry.restricted)}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+
+            document
+              .getElementById("clearPinBtn")
+              .addEventListener("click", function () {
+                pinnedYear = null;
+                updateActiveVisuals();
+                renderDetailBar();
+              });
+          }
+
+          function renderChart() {
+            const series = getVisibleYears();
+            if (!series.length) return;
+
+            const peak = getPeak(series);
+            const firstY = series[0].year;
+            const lastY = series[series.length - 1].year;
+            const rangeSum = series.reduce((sum, y) => sum + y.total, 0);
+
+            kpiContrib.textContent = fmt(rangeSum);
+            kpiContribSub.textContent =
+              range === "all"
+                ? `Since ${data.sinceYear}`
+                : `${firstY}–${lastY} (${fmt(data.summary.totalContributions)} all time)`;
+
+            chartTitle.textContent = `Annual Contributions (${firstY}–${lastY})`;
+            chartMeta.textContent = `Peak: ${fmt(peak.total)} in ${peak.year} · ${series.length} years`;
+
+            const maxVal = Math.max(...series.map((d) => d.total), 0);
+            const yMax = niceCeiling(maxVal);
+            const yMid = Math.round(yMax / 2);
+            const yMidCoord = plotTop + plotHeight / 2;
+
+            chartPoints = series.map((entry, idx) => {
+              const x =
+                series.length === 1
+                  ? plotLeft + plotWidth / 2
+                  : plotLeft + (idx / (series.length - 1)) * plotWidth;
+              const y = plotBottom - (entry.total / yMax) * plotHeight;
+              return { x, y, entry };
+            });
+
+            const rawPts = chartPoints.map((p) => ({ x: p.x, y: p.y }));
+            const linePath = buildMonotoneSplinePath(rawPts, plotBottom);
+            const firstPt = rawPts[0];
+            const lastPt = rawPts[rawPts.length - 1];
+            const areaPath = `${linePath} L ${lastPt.x.toFixed(1)} ${plotBottom.toFixed(1)} L ${firstPt.x.toFixed(1)} ${plotBottom.toFixed(1)} Z`;
+
+            const gridSvg = `
+              <line x1="${plotLeft}" y1="${plotTop}" x2="${plotRight}" y2="${plotTop}" stroke="var(--grid)" stroke-width="1" stroke-dasharray="3,4"/>
+              <line x1="${plotLeft}" y1="${yMidCoord.toFixed(1)}" x2="${plotRight}" y2="${yMidCoord.toFixed(1)}" stroke="var(--grid)" stroke-width="1" stroke-dasharray="3,4"/>
+              <line x1="${plotLeft}" y1="${plotBottom}" x2="${plotRight}" y2="${plotBottom}" stroke="var(--border)" stroke-width="1"/>
+              <text x="${plotLeft - 10}" y="${plotTop + 4}" text-anchor="end" fill="var(--text-muted)" font-size="11">${fmt(yMax)}</text>
+              <text x="${plotLeft - 10}" y="${(yMidCoord + 4).toFixed(1)}" text-anchor="end" fill="var(--text-muted)" font-size="11">${fmt(yMid)}</text>
+              <text x="${plotLeft - 10}" y="${plotBottom + 4}" text-anchor="end" fill="var(--text-muted)" font-size="11">0</text>
+            `;
+
+            const pointsSvg = chartPoints
+              .map((pt, idx) => {
+                const isPeak = pt.entry.year === peak.year;
+                const halo = isPeak
+                  ? `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="8" fill="var(--accent)" fill-opacity="0.18"/>`
+                  : "";
+                const dot = isPeak
+                  ? `<circle class="pt-dot" data-idx="${idx}" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>`
+                  : `<circle class="pt-dot" data-idx="${idx}" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.4" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>`;
+                const labelColor = isPeak
+                  ? "var(--accent)"
+                  : "var(--text-muted)";
+                const labelWeight = isPeak ? "600" : "400";
+                return `
+                  ${halo}
+                  ${dot}
+                  <text class="pt-label" data-idx="${idx}" x="${pt.x.toFixed(1)}" y="260" text-anchor="middle" fill="${labelColor}" font-size="11" font-weight="${labelWeight}">${pt.entry.year}</text>
+                `;
+              })
+              .join("");
+
+            svg.innerHTML = `
+              <defs>
+                <linearGradient id="dashAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--accent)" stop-opacity="var(--grad-top)"/>
+                  <stop offset="100%" stop-color="var(--accent)" stop-opacity="var(--grad-bottom)"/>
+                </linearGradient>
+              </defs>
+              ${gridSvg}
+              <path d="${areaPath}" fill="url(#dashAreaGrad)"/>
+              <path d="${linePath}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <line id="crosshairLine" x1="0" y1="${plotTop}" x2="0" y2="${plotBottom}" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3,3" style="opacity:0; pointer-events:none;"/>
+              ${pointsSvg}
+              <circle id="activeHalo" cx="0" cy="0" r="10" fill="var(--accent)" fill-opacity="0.2" style="opacity:0; pointer-events:none;"/>
+              <circle id="activeDot" cx="0" cy="0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2.2" style="opacity:0; pointer-events:none;"/>
+              <rect id="hitOverlay" x="${plotLeft - 14}" y="0" width="${plotWidth + 28}" height="${H}" fill="transparent" style="cursor:pointer;"/>
+            `;
+
+            if (pinnedYear !== null) {
+              const found = chartPoints.findIndex(
+                (p) => p.entry.year === pinnedYear
+              );
+              if (found === -1) pinnedYear = null;
+            }
+
+            const overlay = document.getElementById("hitOverlay");
+            overlay.addEventListener("pointermove", handlePointerMove);
+            overlay.addEventListener("pointerleave", function () {
+              hoveredIndex = null;
+              tooltip.classList.remove("visible");
+              tooltip.setAttribute("aria-hidden", "true");
+              updateActiveVisuals();
+            });
+            overlay.addEventListener("click", handleChartClick);
+
+            updateActiveVisuals();
+            renderDetailBar();
+          }
+
+          function nearestIndexFromEvent(evt) {
+            const rect = svg.getBoundingClientRect();
+            const svgX = ((evt.clientX - rect.left) / rect.width) * W;
+            let bestIdx = 0;
+            let bestDist = Infinity;
+            for (let i = 0; i < chartPoints.length; i++) {
+              const dist = Math.abs(chartPoints[i].x - svgX);
+              if (dist < bestDist) {
+                bestDist = dist;
+                bestIdx = i;
+              }
+            }
+            return bestIdx;
+          }
+
+          function showTooltipFor(idx) {
+            const pt = chartPoints[idx];
+            if (!pt) return;
+            const entry = pt.entry;
+            const prev = yearLookup.get(entry.year - 1);
+            const yoy = computeYoY(entry.total, prev ? prev.total : null);
+            const peak = getPeak(getVisibleYears());
+            const isPeak = entry.year === peak.year;
+
+            tooltip.innerHTML = `
+              <div class="tooltip-head">
+                <span class="tooltip-year">${entry.year}</span>
+                ${isPeak ? '<span class="peak-badge">Peak</span>' : ""}
+              </div>
+              <div class="tooltip-total-row">
+                <span class="tooltip-total">${fmt(entry.total)}</span>
+                <span class="yoy-pill ${yoy.cls}">${esc(yoy.text)}</span>
+              </div>
+              <div class="tooltip-breakdown">
+                <span>Commits</span><span>${fmt(entry.commits)}</span>
+                <span>PRs</span><span>${fmt(entry.prs)}</span>
+                <span>Reviews</span><span>${fmt(entry.reviews)}</span>
+                <span>Private / Other</span><span>${fmt(entry.restricted)}</span>
+              </div>
+            `;
+
+            const rect = svg.getBoundingClientRect();
+            const pxX = (pt.x / W) * rect.width;
+            const pxY = (pt.y / H) * rect.height;
+            const tipW = tooltip.offsetWidth || 204;
+            const stageW = stage.clientWidth;
+
+            let left = pxX + 16;
+            if (left + tipW > stageW - 8) {
+              left = pxX - tipW - 16;
+            }
+            if (left < 8) left = 8;
+
+            const top = Math.max(8, Math.min(pxY - 24, rect.height - 150));
+            tooltip.style.left = `${left}px`;
+            tooltip.style.top = `${top}px`;
+            tooltip.classList.add("visible");
+            tooltip.setAttribute("aria-hidden", "false");
+          }
+
+          function updateActiveVisuals() {
+            const line = document.getElementById("crosshairLine");
+            const halo = document.getElementById("activeHalo");
+            const dot = document.getElementById("activeDot");
+            if (!line || !halo || !dot) return;
+
+            let activeIdx = hoveredIndex;
+            if (activeIdx === null && pinnedYear !== null) {
+              const pIdx = chartPoints.findIndex(
+                (p) => p.entry.year === pinnedYear
+              );
+              if (pIdx !== -1) activeIdx = pIdx;
+            }
+
+            if (activeIdx === null || !chartPoints[activeIdx]) {
+              line.style.opacity = "0";
+              halo.style.opacity = "0";
+              dot.style.opacity = "0";
+              return;
+            }
+
+            const pt = chartPoints[activeIdx];
+            line.setAttribute("x1", pt.x.toFixed(1));
+            line.setAttribute("x2", pt.x.toFixed(1));
+            line.style.opacity = "1";
+
+            halo.setAttribute("cx", pt.x.toFixed(1));
+            halo.setAttribute("cy", pt.y.toFixed(1));
+            halo.style.opacity = "1";
+
+            dot.setAttribute("cx", pt.x.toFixed(1));
+            dot.setAttribute("cy", pt.y.toFixed(1));
+            dot.style.opacity = "1";
+          }
+
+          function handlePointerMove(evt) {
+            const idx = nearestIndexFromEvent(evt);
+            hoveredIndex = idx;
+            updateActiveVisuals();
+            showTooltipFor(idx);
+          }
+
+          function handleChartClick(evt) {
+            const idx = nearestIndexFromEvent(evt);
+            const pt = chartPoints[idx];
+            if (!pt) return;
+            pinnedYear = pinnedYear === pt.entry.year ? null : pt.entry.year;
+            updateActiveVisuals();
+            renderDetailBar();
+          }
+
+          stage.addEventListener("keydown", function (evt) {
+            if (!chartPoints.length) return;
+            if (evt.key === "ArrowLeft" || evt.key === "ArrowRight") {
+              evt.preventDefault();
+              let currentIdx = chartPoints.findIndex(
+                (p) => p.entry.year === pinnedYear
+              );
+              if (currentIdx === -1) {
+                currentIdx =
+                  evt.key === "ArrowLeft" ? chartPoints.length - 1 : 0;
+              } else {
+                currentIdx += evt.key === "ArrowRight" ? 1 : -1;
+                currentIdx = Math.max(
+                  0,
+                  Math.min(chartPoints.length - 1, currentIdx)
+                );
+              }
+              pinnedYear = chartPoints[currentIdx].entry.year;
+              hoveredIndex = currentIdx;
+              updateActiveVisuals();
+              showTooltipFor(currentIdx);
+              renderDetailBar();
+            } else if (evt.key === "Escape") {
+              pinnedYear = null;
+              hoveredIndex = null;
+              tooltip.classList.remove("visible");
+              tooltip.setAttribute("aria-hidden", "true");
+              updateActiveVisuals();
+              renderDetailBar();
+            }
+          });
+
+          document.querySelectorAll(".range-btn").forEach((btn) => {
+            btn.addEventListener("click", function () {
+              const nextRange = btn.getAttribute("data-range");
+              if (nextRange === range) return;
+              range = nextRange;
+              hoveredIndex = null;
+              tooltip.classList.remove("visible");
+              tooltip.setAttribute("aria-hidden", "true");
+              document.querySelectorAll(".range-btn").forEach((b) => {
+                const isActive = b.getAttribute("data-range") === range;
+                b.classList.toggle("active", isActive);
+                b.setAttribute("aria-selected", String(isActive));
+              });
+              renderChart();
+            });
+          });
+
+          renderChart();
+        }
+
+        fetch("./data.json", { cache: "no-store" })
+          .then((res) => {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.json();
+          })
+          .then(renderApp)
+          .catch((err) => {
+            document.getElementById("app").innerHTML = `
+              <div class="card status-box">
+                Could not load footprint data (${esc(err.message)}). Please refresh in a moment.
+              </div>
+            `;
+          });
+      })();
+    </script>
+  </body>
+</html>
