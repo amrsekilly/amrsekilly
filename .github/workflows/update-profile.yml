@@ -1,0 +1,39 @@
+name: Update Profile
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-profile:
+    name: Update metrics and content feeds
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate metrics SVGs and update README feeds
+        env:
+          GITHUB_TOKEN: ${{ secrets.METRICS_TOKEN || github.token }}
+        run: node scripts/update-profile.mjs
+
+      - name: Commit and push updates
+        run: |
+          if [ -z "$(git status --porcelain README.md assets/)" ]; then
+            echo "No profile changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/
+          git commit -m "chore: refresh profile metrics and feeds"
+          git push origin HEAD:master
