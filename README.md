@@ -31,9 +31,9 @@ Engineering Manager with 10+ years of experience building scalable enterprise we
     <td width="50%" valign="top">
 <!-- BLOG-POSTS:START -->
 <ul>
-  <li dir="auto"><a href="https://amrsekilly.com/Leveraging-React-Helmet-to-Boost-the-SEO-Score-for-Your-React-Single-Page-Applications">Leveraging React Helmet to Boost the SEO Score for Your React Single Page Applications</a> <sub>Jun 2023</sub></li>
-  <li dir="auto"><a href="https://amrsekilly.com/My-Desk-Setup">My Desk Setup</a> <sub>Mar 2022</sub></li>
-  <li dir="auto"><a href="https://amrsekilly.com/Sending-asynchronous-requests-after-leaving-a-page">Sending asynchronous requests after leaving a page</a> <sub>Nov 2021</sub></li>
+  <li><a dir="auto" href="https://amrsekilly.com/Leveraging-React-Helmet-to-Boost-the-SEO-Score-for-Your-React-Single-Page-Applications">Leveraging React Helmet to Boost the SEO Score for Your React Single Page Applications</a> <sub>Jun&#160;2023</sub></li>
+  <li><a dir="auto" href="https://amrsekilly.com/My-Desk-Setup">My Desk Setup</a> <sub>Mar&#160;2022</sub></li>
+  <li><a dir="auto" href="https://amrsekilly.com/Sending-asynchronous-requests-after-leaving-a-page">Sending asynchronous requests after leaving a page</a> <sub>Nov&#160;2021</sub></li>
 </ul>
 <!-- BLOG-POSTS:END -->
 <sub><a href="https://amrsekilly.com">All articles →</a></sub>
@@ -41,9 +41,9 @@ Engineering Manager with 10+ years of experience building scalable enterprise we
     <td width="50%" valign="top">
 <!-- YOUTUBE-VIDEOS:START -->
 <ul>
-  <li dir="auto"><a href="https://www.youtube.com/watch?v=DfuKwMjTcgQ">ازاي تعدي امتحان AWS Associate Developer Certificate</a> <sub>Mar 2023</sub></li>
-  <li dir="auto"><a href="https://www.youtube.com/watch?v=ZWd1Q0w5TGY">Recursive Components in React</a> <sub>Nov 2022</sub></li>
-  <li dir="auto"><a href="https://www.youtube.com/shorts/7oxz0mOYceE">إزاي تكسب ثقة الناس فشركتك As a software engineer</a> <sub>Nov 2022</sub></li>
+  <li><a dir="auto" href="https://www.youtube.com/watch?v=DfuKwMjTcgQ">ازاي تعدي امتحان AWS Associate Developer Certificate</a> <sub>Mar&#160;2023</sub></li>
+  <li><a dir="auto" href="https://www.youtube.com/watch?v=ZWd1Q0w5TGY">Recursive Components in React</a> <sub>Nov&#160;2022</sub></li>
+  <li><a dir="auto" href="https://www.youtube.com/shorts/7oxz0mOYceE">إزاي تكسب ثقة الناس فشركتك As a software engineer</a> <sub>Nov&#160;2022</sub></li>
 </ul>
 <!-- YOUTUBE-VIDEOS:END -->
 <sub><a href="https://www.youtube.com/@AmrSekilly">All videos →</a></sub>

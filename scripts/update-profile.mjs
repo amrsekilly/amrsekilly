@@ -513,8 +513,10 @@ async function fetchRssItems(url, kind) {
 function renderHtmlList(items) {
   const lines = items.map((item) => {
     const dateLabel = formatMonthYear(item.date);
-    const suffix = dateLabel ? ` <sub>${escapeXml(dateLabel)}</sub>` : "";
-    return `  <li dir="auto"><a href="${escapeXml(item.link)}">${escapeXml(item.title)}</a>${suffix}</li>`;
+    const suffix = dateLabel
+      ? ` <sub>${escapeXml(dateLabel).replaceAll(" ", "&#160;")}</sub>`
+      : "";
+    return `  <li><a dir="auto" href="${escapeXml(item.link)}">${escapeXml(item.title)}</a>${suffix}</li>`;
   });
   return `<ul>\n${lines.join("\n")}\n</ul>`;
 }
