@@ -3,93 +3,153 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/amrsekilly/favicon.svg" />
+    <link rel="icon" type="image/png" href="/amrsekilly/favicon.png" />
     <title>Amr Elsekilly · GitHub Engineering Footprint</title>
     <meta
       name="description"
       content="Interactive GitHub engineering footprint, multi-year contribution analytics, top repositories, and latest writing by Amr Elsekilly."
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <style>
       :root {
-        --bg: #f6f8fa;
+        --bg: #f8f9fb;
         --surface: #ffffff;
-        --surface-subtle: #f6f8fa;
-        --border: #d0d7de;
-        --divider: #e5e7eb;
-        --grid: #e5e7eb;
-        --text-primary: #1f2328;
-        --text-secondary: #656d76;
-        --text-muted: #8c959f;
-        --accent: #0969da;
-        --accent-soft: rgba(9, 105, 218, 0.12);
-        --grad-top: 0.18;
+        --surface-elevated: #ffffff;
+        --surface-subtle: #f1f4f8;
+        --border: #e1e6ed;
+        --border-strong: #c8d1dc;
+        --divider: #e9edf2;
+        --grid: #e9edf2;
+        --text-primary: #11151c;
+        --text-secondary: #4e5968;
+        --text-muted: #7c8796;
+        --accent: #cf1f2c;
+        --accent-hover: #b21723;
+        --accent-soft: rgba(207, 31, 44, 0.09);
+        --accent-glow: rgba(207, 31, 44, 0.16);
+        --grad-top: 0.2;
         --grad-bottom: 0;
         --positive-bg: rgba(26, 127, 55, 0.1);
         --positive-text: #1a7f37;
-        --negative-bg: rgba(207, 34, 46, 0.08);
-        --negative-text: #cf222e;
-        --shadow: 0 1px 3px rgba(31, 35, 40, 0.04);
-        --tooltip-shadow: 0 8px 24px rgba(31, 35, 40, 0.12);
+        --negative-bg: rgba(207, 31, 44, 0.09);
+        --negative-text: #b21723;
+        --header-bg: rgba(248, 249, 251, 0.8);
+        --dot-color: rgba(17, 21, 28, 0.08);
+        --card-shadow: 0 1px 2px rgba(17, 21, 28, 0.04), 0 8px 24px -12px rgba(17, 21, 28, 0.08);
+        --card-shadow-hover: 0 4px 12px rgba(17, 21, 28, 0.06), 0 16px 36px -14px rgba(17, 21, 28, 0.14);
+        --card-inner-highlight: transparent;
+        --spotlight-color: rgba(207, 31, 44, 0.075);
+        --tooltip-shadow: 0 12px 32px rgba(17, 21, 28, 0.14);
       }
 
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
-          --bg: #010409;
-          --surface: #0d1117;
-          --surface-subtle: #161b22;
-          --border: #30363d;
-          --divider: #21262d;
-          --grid: #21262d;
-          --text-primary: #e6edf3;
-          --text-secondary: #8b949e;
-          --text-muted: #6e7681;
-          --accent: #58a6ff;
-          --accent-soft: rgba(88, 166, 255, 0.16);
-          --grad-top: 0.24;
+          --bg: #07090e;
+          --surface: #0e121a;
+          --surface-elevated: #131924;
+          --surface-subtle: #151c27;
+          --border: #202836;
+          --border-strong: #323e52;
+          --divider: #1a2230;
+          --grid: #1a2230;
+          --text-primary: #f2f5f9;
+          --text-secondary: #98a4b5;
+          --text-muted: #6c7788;
+          --accent: #e53945;
+          --accent-hover: #f2545f;
+          --accent-soft: rgba(229, 57, 69, 0.15);
+          --accent-glow: rgba(229, 57, 69, 0.24);
+          --grad-top: 0.26;
           --grad-bottom: 0;
           --positive-bg: rgba(63, 185, 80, 0.14);
           --positive-text: #3fb950;
-          --negative-bg: rgba(248, 81, 73, 0.14);
-          --negative-text: #f85149;
-          --shadow: 0 1px 3px rgba(1, 4, 9, 0.4);
-          --tooltip-shadow: 0 8px 24px rgba(1, 4, 9, 0.65);
+          --negative-bg: rgba(229, 57, 69, 0.15);
+          --negative-text: #f2545f;
+          --header-bg: rgba(7, 9, 14, 0.78);
+          --dot-color: rgba(242, 245, 249, 0.08);
+          --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px -16px rgba(0, 0, 0, 0.65);
+          --card-shadow-hover: 0 8px 24px -8px rgba(0, 0, 0, 0.75), 0 20px 48px -18px rgba(0, 0, 0, 0.8);
+          --card-inner-highlight: rgba(255, 255, 255, 0.045);
+          --spotlight-color: rgba(229, 57, 69, 0.12);
+          --tooltip-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
         }
       }
 
       :root[data-theme="dark"] {
-        --bg: #010409;
-        --surface: #0d1117;
-        --surface-subtle: #161b22;
-        --border: #30363d;
-        --divider: #21262d;
-        --grid: #21262d;
-        --text-primary: #e6edf3;
-        --text-secondary: #8b949e;
-        --text-muted: #6e7681;
-        --accent: #58a6ff;
-        --accent-soft: rgba(88, 166, 255, 0.16);
-        --grad-top: 0.24;
+        --bg: #07090e;
+        --surface: #0e121a;
+        --surface-elevated: #131924;
+        --surface-subtle: #151c27;
+        --border: #202836;
+        --border-strong: #323e52;
+        --divider: #1a2230;
+        --grid: #1a2230;
+        --text-primary: #f2f5f9;
+        --text-secondary: #98a4b5;
+        --text-muted: #6c7788;
+        --accent: #e53945;
+        --accent-hover: #f2545f;
+        --accent-soft: rgba(229, 57, 69, 0.15);
+        --accent-glow: rgba(229, 57, 69, 0.24);
+        --grad-top: 0.26;
         --grad-bottom: 0;
         --positive-bg: rgba(63, 185, 80, 0.14);
         --positive-text: #3fb950;
-        --negative-bg: rgba(248, 81, 73, 0.14);
-        --negative-text: #f85149;
-        --shadow: 0 1px 3px rgba(1, 4, 9, 0.4);
-        --tooltip-shadow: 0 8px 24px rgba(1, 4, 9, 0.65);
+        --negative-bg: rgba(229, 57, 69, 0.15);
+        --negative-text: #f2545f;
+        --header-bg: rgba(7, 9, 14, 0.78);
+        --dot-color: rgba(242, 245, 249, 0.08);
+        --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 32px -16px rgba(0, 0, 0, 0.65);
+        --card-shadow-hover: 0 8px 24px -8px rgba(0, 0, 0, 0.75), 0 20px 48px -18px rgba(0, 0, 0, 0.8);
+        --card-inner-highlight: rgba(255, 255, 255, 0.045);
+        --spotlight-color: rgba(229, 57, 69, 0.12);
+        --tooltip-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
       }
 
       * {
         box-sizing: border-box;
       }
 
+      html {
+        background: var(--bg);
+        color: var(--text-primary);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
       body {
         margin: 0;
         padding: 0;
+        min-height: 100vh;
         background: var(--bg);
         color: var(--text-primary);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans",
-          Helvetica, Arial, sans-serif;
-        line-height: 1.5;
-        -webkit-font-smoothing: antialiased;
+        font-family: "Inter", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+        line-height: 1.55;
+        overflow-x: hidden;
+      }
+
+      /* Architectural dot-grid & crimson radial atmosphere */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 520px;
+        pointer-events: none;
+        z-index: -1;
+        background-image:
+          radial-gradient(ellipse 65% 55% at 50% -10%, var(--accent-glow), transparent 72%),
+          radial-gradient(var(--dot-color) 1px, transparent 1px);
+        background-size: 100% 100%, 24px 24px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 60%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 60%, transparent 100%);
       }
 
       a {
@@ -99,65 +159,62 @@
 
       a:hover {
         text-decoration: underline;
+        text-underline-offset: 3px;
       }
 
-      .container {
-        max-width: 960px;
+      .font-mono {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Sticky glassmorphic top bar */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        border-bottom: 1px solid var(--border);
+        background: var(--header-bg);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+
+      .topbar-inner {
+        max-width: 1020px;
         margin: 0 auto;
-        padding: 32px 20px 48px;
-      }
-
-      /* Header */
-      .header {
+        height: 64px;
+        padding: 0 20px;
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        margin-bottom: 24px;
       }
 
-      .identity {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .identity-row {
-        display: flex;
+      .brand {
+        display: inline-flex;
         align-items: center;
         gap: 10px;
-        flex-wrap: wrap;
+        font-size: 14.5px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: var(--text-primary);
       }
 
-      .identity h1 {
-        margin: 0;
-        font-size: 24px;
-        font-weight: 700;
-        letter-spacing: -0.02em;
+      .brand:hover {
+        text-decoration: none;
+        opacity: 0.88;
       }
 
-      .handle-pill {
-        font-size: 12px;
-        font-weight: 500;
-        color: var(--text-secondary);
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        padding: 2px 10px;
-      }
-
-      .subtitle {
-        margin: 0;
-        font-size: 13px;
-        color: var(--text-secondary);
-        letter-spacing: 0.02em;
+      .brand svg {
+        height: 25px;
+        width: auto;
+        color: var(--accent);
+        display: block;
       }
 
       .nav {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 6px;
         flex-wrap: wrap;
       }
 
@@ -185,26 +242,147 @@
         font-family: inherit;
         font-size: 12px;
         font-weight: 600;
-        color: var(--text-primary);
+        color: var(--text-secondary);
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: 8px;
-        padding: 6px 11px;
+        height: 32px;
+        padding: 0 10px;
         cursor: pointer;
-        box-shadow: var(--shadow);
-        transition: border-color 0.15s ease, background 0.15s ease;
+        box-shadow: var(--card-shadow);
+        transition: color 0.15s ease, border-color 0.15s ease;
       }
 
       .theme-toggle:hover {
-        border-color: var(--accent);
+        color: var(--text-primary);
+        border-color: var(--border-strong);
       }
 
-      /* Card Base */
-      .card {
+      .container {
+        max-width: 1020px;
+        margin: 0 auto;
+        padding: 40px 20px 56px;
+      }
+
+      /* Hero Header */
+      .page-hero {
+        margin-bottom: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        width: fit-content;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+        border-radius: 999px;
+        padding: 3px 11px;
+      }
+
+      .eyebrow-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      .page-title-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .page-hero h1 {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+
+      .handle-pill {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-secondary);
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 12px;
-        box-shadow: var(--shadow);
+        border-radius: 999px;
+        padding: 2px 10px;
+      }
+
+      .subtitle {
+        margin: 0;
+        font-size: 15px;
+        color: var(--text-secondary);
+        max-width: 64ch;
+      }
+
+      /* Layered Card & Spotlight */
+      .card {
+        position: relative;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: inset 0 1px 0 var(--card-inner-highlight), var(--card-shadow);
+        transition: border-color 180ms ease, box-shadow 220ms ease, transform 220ms ease;
+      }
+
+      .spotlight-card {
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      .spotlight-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        opacity: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          420px circle at var(--mx, 50%) var(--my, 50%),
+          var(--spotlight-color),
+          transparent 65%
+        );
+        transition: opacity 220ms ease;
+      }
+
+      .spotlight-card:hover::before {
+        opacity: 1;
+      }
+
+      .spotlight-card > :not(.card-accent-bar) {
+        position: relative;
+        z-index: 1;
+      }
+
+      .spotlight-lift:hover {
+        transform: translateY(-2px);
+        border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+        box-shadow: inset 0 1px 0 var(--card-inner-highlight), var(--card-shadow-hover);
+      }
+
+      .card-accent-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent), transparent);
+        pointer-events: none;
+        z-index: 2;
       }
 
       /* KPI Row */
@@ -213,11 +391,10 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 0;
         margin-bottom: 18px;
-        overflow: hidden;
       }
 
       .kpi-tile {
-        padding: 18px 20px;
+        padding: 20px 18px;
         text-align: center;
         position: relative;
       }
@@ -233,15 +410,17 @@
       }
 
       .kpi-label {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
         font-size: 10.5px;
         font-weight: 600;
         letter-spacing: 0.08em;
-        color: var(--text-secondary);
+        color: var(--text-muted);
         text-transform: uppercase;
       }
 
       .kpi-value {
         margin-top: 6px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
         font-size: 28px;
         font-weight: 700;
         letter-spacing: -0.02em;
@@ -256,8 +435,8 @@
 
       /* Chart Card */
       .chart-card {
-        padding: 20px 24px 18px;
-        margin-bottom: 24px;
+        padding: 22px 24px 18px;
+        margin-bottom: 30px;
       }
 
       .chart-header {
@@ -266,7 +445,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        margin-bottom: 12px;
+        margin-bottom: 14px;
       }
 
       .chart-title-wrap {
@@ -277,12 +456,14 @@
 
       .chart-title {
         margin: 0;
-        font-size: 14px;
-        font-weight: 600;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
       }
 
       .chart-meta {
-        font-size: 12px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 11.5px;
         color: var(--text-muted);
       }
 
@@ -291,7 +472,7 @@
         padding: 3px;
         background: var(--surface-subtle);
         border: 1px solid var(--border);
-        border-radius: 9px;
+        border-radius: 10px;
         gap: 2px;
       }
 
@@ -302,7 +483,7 @@
         color: var(--text-secondary);
         background: transparent;
         border: none;
-        border-radius: 6px;
+        border-radius: 7px;
         padding: 5px 12px;
         cursor: pointer;
         transition: background 0.15s ease, color 0.15s ease;
@@ -313,15 +494,15 @@
       }
 
       .range-btn.active {
-        background: var(--surface);
-        color: var(--text-primary);
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+        background: var(--accent);
+        color: #ffffff;
+        box-shadow: 0 2px 8px -2px var(--accent-glow);
       }
 
       .chart-stage {
         position: relative;
         outline: none;
-        border-radius: 8px;
+        border-radius: 10px;
       }
 
       .chart-stage:focus-visible {
@@ -342,11 +523,11 @@
         position: absolute;
         top: 12px;
         left: 0;
-        min-width: 196px;
-        padding: 10px 12px;
+        min-width: 204px;
+        padding: 11px 13px;
         background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        border-radius: 11px;
         box-shadow: var(--tooltip-shadow);
         pointer-events: none;
         opacity: 0;
@@ -369,17 +550,20 @@
       }
 
       .tooltip-year {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
         font-size: 12px;
         font-weight: 700;
         color: var(--text-primary);
       }
 
       .peak-badge {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
         font-size: 10px;
         font-weight: 600;
         color: var(--accent);
         background: var(--accent-soft);
-        padding: 1px 6px;
+        border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+        padding: 1px 7px;
         border-radius: 999px;
       }
 
@@ -391,17 +575,17 @@
       }
 
       .tooltip-total {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
         font-size: 18px;
         font-weight: 700;
-        font-variant-numeric: tabular-nums;
       }
 
       .yoy-pill {
-        font-size: 11px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 10.5px;
         font-weight: 600;
         padding: 1px 6px;
         border-radius: 999px;
-        font-variant-numeric: tabular-nums;
       }
 
       .yoy-pill.pos {
@@ -422,8 +606,8 @@
       .tooltip-breakdown {
         display: grid;
         grid-template-columns: 1fr auto;
-        gap: 2px 12px;
-        padding-top: 6px;
+        gap: 3px 12px;
+        padding-top: 7px;
         border-top: 1px solid var(--divider);
         font-size: 11px;
         color: var(--text-secondary);
@@ -432,6 +616,7 @@
 
       .tooltip-breakdown span:nth-child(even) {
         color: var(--text-primary);
+        font-family: "JetBrains Mono", ui-monospace, monospace;
         font-weight: 600;
         text-align: right;
       }
@@ -509,7 +694,7 @@
       }
 
       .clear-btn:hover {
-        color: var(--text-primary);
+        color: var(--accent);
         border-color: var(--accent);
       }
 
@@ -533,65 +718,92 @@
 
       .detail-stat-value {
         margin-top: 2px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
         font-size: 15px;
         font-weight: 700;
-        font-variant-numeric: tabular-nums;
       }
 
-      /* Section Headings */
-      .section-heading {
-        margin: 0 0 12px;
-        font-size: 15px;
+      /* Section Heading */
+      .section-head {
+        margin-bottom: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .section-eyebrow {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 10.5px;
         font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .section-heading {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
       }
 
       /* Top Repos Grid */
       .repos-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        margin-bottom: 26px;
+        gap: 14px;
+        margin-bottom: 34px;
       }
 
       .repo-card {
-        padding: 16px 18px;
+        padding: 18px 20px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 10px;
+        gap: 12px;
         min-width: 0;
-        transition: border-color 0.15s ease;
+        color: inherit;
       }
 
       .repo-card:hover {
-        border-color: var(--accent);
+        text-decoration: none;
       }
 
       .repo-top {
         display: flex;
         align-items: center;
+        justify-content: space-between;
         gap: 8px;
         flex-wrap: wrap;
         min-width: 0;
       }
 
       .repo-name {
-        font-size: 14px;
+        font-size: 15px;
         font-weight: 600;
+        color: var(--text-primary);
         overflow-wrap: anywhere;
       }
 
+      .repo-card:hover .repo-name {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
       .fork-pill {
-        font-size: 10.5px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 10px;
         color: var(--text-muted);
+        background: var(--surface-subtle);
         border: 1px solid var(--border);
         border-radius: 999px;
-        padding: 0 7px;
+        padding: 1px 8px;
       }
 
       .repo-desc {
-        margin: 0;
-        font-size: 12.5px;
+        margin: 6px 0 0;
+        font-size: 13px;
         color: var(--text-secondary);
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -602,15 +814,24 @@
       .repo-meta {
         display: flex;
         align-items: center;
-        gap: 14px;
+        justify-content: space-between;
+        gap: 12px;
+        border-top: 1px solid var(--divider);
+        padding-top: 10px;
         font-size: 12px;
-        color: var(--text-secondary);
+        color: var(--text-muted);
+      }
+
+      .repo-meta-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
       }
 
       .lang-wrap {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        gap: 6px;
       }
 
       .lang-dot {
@@ -624,15 +845,15 @@
       .content-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        margin-bottom: 28px;
+        gap: 14px;
+        margin-bottom: 34px;
       }
 
       .content-card {
-        padding: 18px 20px;
+        padding: 20px 22px;
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 14px;
       }
 
       .content-card-head {
@@ -640,7 +861,9 @@
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        font-size: 14px;
+        padding-bottom: 11px;
+        border-bottom: 1px solid var(--divider);
+        font-size: 14.5px;
         font-weight: 600;
       }
 
@@ -676,7 +899,7 @@
         flex-shrink: 0;
         width: 104px;
         aspect-ratio: 16 / 9;
-        border-radius: 7px;
+        border-radius: 8px;
         overflow: hidden;
         border: 1px solid var(--border);
         background: var(--surface-subtle);
@@ -702,7 +925,7 @@
         width: 22px;
         height: 16px;
         border-radius: 4px;
-        background: rgba(13, 17, 23, 0.78);
+        background: rgba(7, 9, 14, 0.82);
         color: #ffffff;
         display: flex;
         align-items: center;
@@ -732,36 +955,68 @@
         font-weight: 500;
         line-height: 1.4;
         text-align: left;
+        color: var(--text-primary);
+      }
+
+      .content-item:hover .content-body a {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
       }
 
       .content-date {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
         font-size: 11px;
         color: var(--text-muted);
       }
 
       .footer {
-        text-align: center;
-        font-size: 12px;
+        border-top: 1px solid var(--border);
+        padding: 24px 20px;
+      }
+
+      .footer-inner {
+        max-width: 1020px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12.5px;
         color: var(--text-muted);
-        padding-top: 8px;
+      }
+
+      .footer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      .footer-brand svg {
+        height: 18px;
+        width: auto;
+        color: var(--accent);
       }
 
       .status-box {
-        padding: 28px;
+        padding: 36px;
         text-align: center;
         color: var(--text-secondary);
         font-size: 14px;
       }
 
-      @media (max-width: 480px) {
-        .thumb-link {
-          width: 88px;
-        }
-      }
-
       @media (max-width: 720px) {
         .container {
-          padding: 20px 14px 36px;
+          padding: 28px 16px 40px;
+        }
+        .nav-hide-sm {
+          display: none;
+        }
+        .page-hero h1 {
+          font-size: 26px;
         }
         .kpi-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -780,25 +1035,32 @@
           grid-template-columns: 1fr;
         }
       }
+
+      @media (max-width: 480px) {
+        .thumb-link {
+          width: 88px;
+        }
+      }
     </style>
   </head>
   <body>
-    <main class="container">
-      <header class="header">
-        <div class="identity">
-          <div class="identity-row">
-            <h1>Amr Elsekilly</h1>
-            <span class="handle-pill" id="handlePill">@amrsekilly</span>
-          </div>
-          <p class="subtitle" id="subtitleText">
-            Engineering Footprint &middot; Loading&hellip;
-          </p>
-        </div>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="https://amrsekilly.com">
+          <svg viewBox="0 0 610 468" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Amr Elsekilly logo">
+            <g transform="translate(0,468) scale(0.1,-0.1)" fill="currentColor" stroke="none">
+              <path d="M1556 4548 c-32 -73 -75 -171 -96 -218 -32 -72 -107 -245 -192 -440 -50 -115 -79 -182 -116 -265 -22 -49 -57 -128 -77 -175 -20 -47 -43 -99 -51 -117 -19 -42 -118 -268 -159 -363 -18 -41 -37 -86 -43 -100 -6 -14 -54 -124 -107 -245 -53 -121 -112 -256 -131 -300 -20 -44 -46 -105 -59 -135 -13 -30 -42 -95 -63 -145 -46 -103 -65 -146 -116 -265 -20 -47 -50 -114 -66 -150 -34 -78 -90 -205 -155 -355 -26 -60 -65 -148 -86 -194 -46 -98 -47 -120 -15 -192 13 -30 56 -130 95 -224 39 -93 82 -195 96 -225 29 -66 76 -175 140 -327 33 -78 53 -113 64 -113 9 0 34 11 56 23 118 68 524 303 550 317 17 10 57 33 90 52 54 32 150 87 237 137 18 10 62 36 98 56 36 21 110 64 165 95 55 31 127 73 160 92 319 185 431 249 557 320 81 46 148 88 148 94 0 5 -11 34 -25 62 -14 29 -25 56 -25 60 0 5 -12 33 -26 63 -15 30 -32 70 -40 89 -7 19 -29 73 -49 120 -20 47 -55 129 -78 183 -22 53 -46 97 -52 97 -6 0 -31 -13 -56 -28 -24 -15 -71 -43 -104 -61 -67 -38 -90 -51 -185 -106 -36 -21 -110 -64 -165 -95 -55 -31 -127 -73 -160 -92 -81 -47 -389 -225 -444 -256 -25 -13 -70 -40 -100 -58 -31 -18 -57 -31 -58 -30 -3 3 34 101 63 164 13 29 24 55 24 58 0 3 9 24 19 47 11 24 40 92 66 152 25 61 57 135 70 165 13 30 44 102 68 160 120 287 193 457 242 570 14 30 44 102 68 160 114 271 181 431 242 570 43 98 91 212 150 353 31 75 60 137 64 137 4 0 19 -30 35 -67 16 -38 43 -102 61 -143 18 -41 63 -147 100 -235 37 -88 78 -184 91 -213 13 -29 24 -55 24 -58 0 -3 9 -24 19 -47 11 -24 40 -92 66 -152 25 -61 57 -135 70 -165 13 -30 44 -102 68 -160 120 -287 193 -457 242 -570 14 -30 44 -102 68 -160 119 -283 190 -452 242 -570 13 -30 58 -136 100 -235 81 -193 95 -226 148 -350 19 -44 53 -125 77 -180 23 -55 51 -119 61 -142 11 -23 19 -44 19 -47 0 -3 13 -34 29 -68 15 -35 31 -73 35 -85 l7 -23 1275 0 1274 0 0 365 0 365 -995 0 c-730 0 -995 3 -995 11 0 6 -15 46 -34 88 -89 200 -199 452 -252 574 -70 163 -83 193 -118 270 -20 43 -36 80 -36 82 0 2 -11 28 -24 57 -13 29 -41 91 -61 138 -20 47 -49 114 -65 150 -50 114 -106 241 -160 365 -28 66 -68 156 -87 200 -78 177 -103 233 -133 305 -18 41 -40 93 -50 115 -20 45 -73 165 -132 300 -21 50 -50 115 -63 145 -13 30 -42 96 -63 145 -35 78 -84 192 -177 405 -13 30 -44 100 -68 155 -24 55 -58 134 -76 175 -18 41 -52 118 -75 170 l-42 95 -390 3 -391 2 -57 -132z"/>
+              <path d="M2970 4670 c0 -6 14 -41 31 -78 17 -37 51 -114 76 -172 25 -58 53 -123 63 -145 9 -22 34 -78 54 -125 20 -47 49 -111 63 -142 l27 -58 1408 0 1408 0 0 365 0 365 -1565 0 c-1059 0 -1565 -3 -1565 -10z"/>
+              <path d="M3835 2688 c6 -21 37 -92 115 -268 16 -36 46 -103 66 -150 57 -132 60 -140 98 -222 l35 -78 975 0 976 0 0 370 0 370 -1136 0 -1135 0 6 -22z"/>
+            </g>
+          </svg>
+          <span>Amr Elsekilly</span>
+        </a>
         <nav class="nav" aria-label="Profile links">
-          <a class="nav-link" href="https://github.com/amrsekilly">&larr; GitHub Profile</a>
-          <a class="nav-link" href="https://amrsekilly.com">Blog</a>
-          <a class="nav-link" href="https://www.youtube.com/@AmrSekilly">YouTube</a>
-          <a class="nav-link" href="https://www.linkedin.com/in/amrsekilly/">LinkedIn</a>
+          <a class="nav-link" href="https://amrsekilly.com">&larr; Home</a>
+          <a class="nav-link" href="https://github.com/amrsekilly">GitHub Profile</a>
+          <a class="nav-link nav-hide-sm" href="https://www.youtube.com/@AmrSekilly">YouTube</a>
+          <a class="nav-link nav-hide-sm" href="https://www.linkedin.com/in/amrsekilly/">LinkedIn</a>
           <button
             type="button"
             class="theme-toggle"
@@ -809,20 +1071,50 @@
             <span id="themeLabel">Theme</span>
           </button>
         </nav>
-      </header>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="page-hero">
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Interactive Analytics
+        </span>
+        <div class="page-title-row">
+          <h1>GitHub Engineering Footprint</h1>
+          <span class="handle-pill" id="handlePill">@amrsekilly</span>
+        </div>
+        <p class="subtitle" id="subtitleText">
+          Multi-year open-source activity, top repositories, and latest writing &amp; videos.
+        </p>
+      </section>
 
       <div id="app">
         <div class="card status-box">Loading engineering footprint data&hellip;</div>
       </div>
-
-      <footer class="footer" id="footerText">
-        Powered by GitHub Actions
-      </footer>
     </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <a class="footer-brand" href="https://amrsekilly.com" style="text-decoration:none;">
+          <svg viewBox="0 0 610 468" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Amr Elsekilly logo">
+            <g transform="translate(0,468) scale(0.1,-0.1)" fill="currentColor" stroke="none">
+              <path d="M1556 4548 c-32 -73 -75 -171 -96 -218 -32 -72 -107 -245 -192 -440 -50 -115 -79 -182 -116 -265 -22 -49 -57 -128 -77 -175 -20 -47 -43 -99 -51 -117 -19 -42 -118 -268 -159 -363 -18 -41 -37 -86 -43 -100 -6 -14 -54 -124 -107 -245 -53 -121 -112 -256 -131 -300 -20 -44 -46 -105 -59 -135 -13 -30 -42 -95 -63 -145 -46 -103 -65 -146 -116 -265 -20 -47 -50 -114 -66 -150 -34 -78 -90 -205 -155 -355 -26 -60 -65 -148 -86 -194 -46 -98 -47 -120 -15 -192 13 -30 56 -130 95 -224 39 -93 82 -195 96 -225 29 -66 76 -175 140 -327 33 -78 53 -113 64 -113 9 0 34 11 56 23 118 68 524 303 550 317 17 10 57 33 90 52 54 32 150 87 237 137 18 10 62 36 98 56 36 21 110 64 165 95 55 31 127 73 160 92 319 185 431 249 557 320 81 46 148 88 148 94 0 5 -11 34 -25 62 -14 29 -25 56 -25 60 0 5 -12 33 -26 63 -15 30 -32 70 -40 89 -7 19 -29 73 -49 120 -20 47 -55 129 -78 183 -22 53 -46 97 -52 97 -6 0 -31 -13 -56 -28 -24 -15 -71 -43 -104 -61 -67 -38 -90 -51 -185 -106 -36 -21 -110 -64 -165 -95 -55 -31 -127 -73 -160 -92 -81 -47 -389 -225 -444 -256 -25 -13 -70 -40 -100 -58 -31 -18 -57 -31 -58 -30 -3 3 34 101 63 164 13 29 24 55 24 58 0 3 9 24 19 47 11 24 40 92 66 152 25 61 57 135 70 165 13 30 44 102 68 160 120 287 193 457 242 570 14 30 44 102 68 160 114 271 181 431 242 570 43 98 91 212 150 353 31 75 60 137 64 137 4 0 19 -30 35 -67 16 -38 43 -102 61 -143 18 -41 63 -147 100 -235 37 -88 78 -184 91 -213 13 -29 24 -55 24 -58 0 -3 9 -24 19 -47 11 -24 40 -92 66 -152 25 -61 57 -135 70 -165 13 -30 44 -102 68 -160 120 -287 193 -457 242 -570 14 -30 44 -102 68 -160 119 -283 190 -452 242 -570 13 -30 58 -136 100 -235 81 -193 95 -226 148 -350 19 -44 53 -125 77 -180 23 -55 51 -119 61 -142 11 -23 19 -44 19 -47 0 -3 13 -34 29 -68 15 -35 31 -73 35 -85 l7 -23 1275 0 1274 0 0 365 0 365 -995 0 c-730 0 -995 3 -995 11 0 6 -15 46 -34 88 -89 200 -199 452 -252 574 -70 163 -83 193 -118 270 -20 43 -36 80 -36 82 0 2 -11 28 -24 57 -13 29 -41 91 -61 138 -20 47 -49 114 -65 150 -50 114 -106 241 -160 365 -28 66 -68 156 -87 200 -78 177 -103 233 -133 305 -18 41 -40 93 -50 115 -20 45 -73 165 -132 300 -21 50 -50 115 -63 145 -13 30 -42 96 -63 145 -35 78 -84 192 -177 405 -13 30 -44 100 -68 155 -24 55 -58 134 -76 175 -18 41 -52 118 -75 170 l-42 95 -390 3 -391 2 -57 -132z"/>
+              <path d="M2970 4670 c0 -6 14 -41 31 -78 17 -37 51 -114 76 -172 25 -58 53 -123 63 -145 9 -22 34 -78 54 -125 20 -47 49 -111 63 -142 l27 -58 1408 0 1408 0 0 365 0 365 -1565 0 c-1059 0 -1565 -3 -1565 -10z"/>
+              <path d="M3835 2688 c6 -21 37 -92 115 -268 16 -36 46 -103 66 -150 57 -132 60 -140 98 -222 l35 -78 975 0 976 0 0 370 0 370 -1136 0 -1135 0 6 -22z"/>
+            </g>
+          </svg>
+          <span>Amr Elsekilly</span>
+        </a>
+        <span class="font-mono" id="footerText" style="font-size:11.5px;">
+          Powered by GitHub Actions
+        </span>
+      </div>
+    </footer>
 
     <script>
       (function () {
-        const STORAGE_KEY = "amr-footprint-theme";
+        const STORAGE_KEY = "amr-theme";
         const root = document.documentElement;
         const themeToggle = document.getElementById("themeToggle");
         const themeIcon = document.getElementById("themeIcon");
@@ -868,6 +1160,20 @@
           } catch {}
           updateThemeButton();
         });
+
+        // Cursor-reactive spotlight glow
+        if (window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
+          document.addEventListener("pointermove", function (e) {
+            const card =
+              e.target && e.target.closest
+                ? e.target.closest(".spotlight-card")
+                : null;
+            if (!card) return;
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty("--mx", e.clientX - rect.left + "px");
+            card.style.setProperty("--my", e.clientY - rect.top + "px");
+          });
+        }
 
         function esc(str) {
           return String(str ?? "")
@@ -958,12 +1264,19 @@
           return { text: "0% YoY", cls: "flat" };
         }
 
+        function renderThumbFallback(kind) {
+          if (kind === "video") {
+            return `<span class="thumb-fallback" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>`;
+          }
+          return `<span class="thumb-fallback" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>`;
+        }
+
         function renderApp(data) {
           const app = document.getElementById("app");
           document.getElementById("handlePill").textContent =
             "@" + (data.username || "amrsekilly");
           document.getElementById("subtitleText").textContent =
-            `Engineering Footprint · ${data.sinceYear}–${data.currentYear}`;
+            `Multi-year open-source footprint (${data.sinceYear}–${data.currentYear}), top repositories, and latest writing & videos.`;
           document.getElementById("footerText").textContent =
             `Last synced ${data.updatedAt} · Powered by GitHub Actions`;
 
@@ -971,13 +1284,14 @@
           const yearLookup = new Map(allYears.map((y) => [y.year, y]));
           const start10 = Math.max(data.sinceYear, data.currentYear - 10);
 
-          let range = "10y"; // "10y" | "all"
+          let range = "10y";
           let hoveredIndex = null;
           let pinnedYear = null;
           let chartPoints = [];
 
           app.innerHTML = `
-            <section class="card kpi-grid" aria-label="Key GitHub metrics">
+            <section class="card spotlight-card kpi-grid" aria-label="Key GitHub metrics">
+              <div class="card-accent-bar" aria-hidden="true"></div>
               <div class="kpi-tile">
                 <div class="kpi-label">Contributions</div>
                 <div class="kpi-value" id="kpiContrib">${fmt(data.summary.totalContributions)}</div>
@@ -1000,7 +1314,7 @@
               </div>
             </section>
 
-            <section class="card chart-card" aria-label="Annual contributions chart">
+            <section class="card spotlight-card chart-card" aria-label="Annual contributions chart">
               <div class="chart-header">
                 <div class="chart-title-wrap">
                   <h2 class="chart-title" id="chartTitle">Annual Contributions</h2>
@@ -1020,21 +1334,27 @@
               <div id="detailContainer"></div>
             </section>
 
-            <h2 class="section-heading">Top Open-Source Repositories</h2>
+            <div class="section-head">
+              <span class="section-eyebrow">Open Source</span>
+              <h2 class="section-heading">Top Repositories</h2>
+            </div>
             <section class="repos-grid" id="reposGrid"></section>
 
-            <h2 class="section-heading">Latest Writing &amp; Videos</h2>
+            <div class="section-head">
+              <span class="section-eyebrow">Knowledge Sharing</span>
+              <h2 class="section-heading">Latest Writing &amp; Videos</h2>
+            </div>
             <section class="content-grid">
               <div class="card content-card">
                 <div class="content-card-head">
-                  <span>&#9997;&#65039; Latest Articles</span>
-                  <a href="https://amrsekilly.com">All articles &rarr;</a>
+                  <span>Latest Articles</span>
+                  <a href="https://amrsekilly.com/writing/">All articles &rarr;</a>
                 </div>
                 <ul class="content-list" id="articlesList"></ul>
               </div>
               <div class="card content-card">
                 <div class="content-card-head">
-                  <span>&#127916; Latest Videos</span>
+                  <span>Latest Videos</span>
                   <a href="https://www.youtube.com/@AmrSekilly">All videos &rarr;</a>
                 </div>
                 <ul class="content-list" id="videosList"></ul>
@@ -1042,41 +1362,36 @@
             </section>
           `;
 
-          // Populate repos
           const reposGrid = document.getElementById("reposGrid");
           reposGrid.innerHTML = (data.topRepos || [])
             .map((repo) => {
               const langHtml = repo.language
-                ? `<span class="lang-wrap"><span class="lang-dot" style="background:${esc(repo.languageColor || "#8c959f")}"></span>${esc(repo.language)}</span>`
+                ? `<span class="lang-wrap"><span class="lang-dot" style="background:${esc(repo.languageColor || "#7c8796")}"></span>${esc(repo.language)}</span>`
                 : "";
               const forkBadge = repo.isFork
                 ? `<span class="fork-pill">fork</span>`
                 : "";
               return `
-                <article class="card repo-card">
+                <a class="card spotlight-card spotlight-lift repo-card" href="${esc(repo.url)}" target="_blank" rel="noopener noreferrer">
                   <div>
                     <div class="repo-top">
-                      <a class="repo-name" href="${esc(repo.url)}">${esc(repo.name)}</a>
+                      <span class="repo-name">${esc(repo.name)}</span>
                       ${forkBadge}
                     </div>
                     <p class="repo-desc">${esc(repo.description || "Open-source repository")}</p>
                   </div>
                   <div class="repo-meta">
-                    ${langHtml}
-                    <span>&#9733; ${fmt(repo.stars)}</span>
-                    <span>&#9095; ${fmt(repo.forks)}</span>
+                    <div class="repo-meta-left">
+                      ${langHtml}
+                      <span class="font-mono">&#9733; ${fmt(repo.stars)}</span>
+                      <span class="font-mono">&#9095; ${fmt(repo.forks)}</span>
+                    </div>
+                    <span class="font-mono" style="color:var(--accent);">&#8599;</span>
                   </div>
-                </article>
+                </a>
               `;
             })
             .join("");
-
-          function renderThumbFallback(kind) {
-            if (kind === "video") {
-              return `<span class="thumb-fallback" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>`;
-            }
-            return `<span class="thumb-fallback" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>`;
-          }
 
           function renderFeedList(elId, items, kind) {
             const el = document.getElementById(elId);
@@ -1094,26 +1409,25 @@
                   ? `<img class="thumb-img" src="${esc(item.thumbnail)}" alt="" loading="lazy" decoding="async" />${playBadge}`
                   : renderThumbFallback(kind);
                 return `
-                <li class="content-item">
-                  <a class="thumb-link" href="${esc(item.link)}" tabindex="-1" aria-hidden="true">${media}</a>
-                  <div class="content-body">
-                    <a dir="auto" href="${esc(item.link)}">${esc(item.title)}</a>
-                    <span class="content-date">${esc(item.dateLabel || "")}</span>
-                  </div>
-                </li>
-              `;
+                  <li class="content-item">
+                    <a class="thumb-link" href="${esc(item.link)}" tabindex="-1" aria-hidden="true">${media}</a>
+                    <div class="content-body">
+                      <a dir="auto" href="${esc(item.link)}">${esc(item.title)}</a>
+                      <span class="content-date">${esc(item.dateLabel || "")}</span>
+                    </div>
+                  </li>
+                `;
               })
               .join("");
 
             el.querySelectorAll(".thumb-img").forEach((img) => {
               img.addEventListener("error", function () {
                 const wrapper = img.closest(".thumb-link");
-                if (wrapper) {
-                  wrapper.innerHTML = renderThumbFallback(kind);
-                }
+                if (wrapper) wrapper.innerHTML = renderThumbFallback(kind);
               });
             });
           }
+
           renderFeedList("articlesList", data.articles, "article");
           renderFeedList("videosList", data.videos, "video");
 
@@ -1129,7 +1443,7 @@
           const W = 880;
           const H = 280;
           const plotLeft = 56;
-          const plotRight = 852;
+          const plotRight = 848;
           const plotTop = 28;
           const plotBottom = 236;
           const plotWidth = plotRight - plotLeft;
@@ -1151,10 +1465,11 @@
 
           function renderDetailBar() {
             if (pinnedYear === null || !yearLookup.has(pinnedYear)) {
+              const p = getPeak(getVisibleYears());
               detailContainer.innerHTML = `
                 <div class="detail-hint">
                   <span>Hover to inspect &middot; Click a year to pin breakdown &middot; Arrow keys supported</span>
-                  <span>Peak: <strong>${fmt(getPeak(getVisibleYears()).total)}</strong> (${getPeak(getVisibleYears()).year})</span>
+                  <span class="font-mono">Peak: <strong style="color:var(--accent);">${fmt(p.total)}</strong> (${p.year})</span>
                 </div>
               `;
               return;
@@ -1254,29 +1569,27 @@
             const gridSvg = `
               <line x1="${plotLeft}" y1="${plotTop}" x2="${plotRight}" y2="${plotTop}" stroke="var(--grid)" stroke-width="1" stroke-dasharray="3,4"/>
               <line x1="${plotLeft}" y1="${yMidCoord.toFixed(1)}" x2="${plotRight}" y2="${yMidCoord.toFixed(1)}" stroke="var(--grid)" stroke-width="1" stroke-dasharray="3,4"/>
-              <line x1="${plotLeft}" y1="${plotBottom}" x2="${plotRight}" y2="${plotBottom}" stroke="var(--border)" stroke-width="1"/>
-              <text x="${plotLeft - 10}" y="${plotTop + 4}" text-anchor="end" fill="var(--text-muted)" font-size="11">${fmt(yMax)}</text>
-              <text x="${plotLeft - 10}" y="${(yMidCoord + 4).toFixed(1)}" text-anchor="end" fill="var(--text-muted)" font-size="11">${fmt(yMid)}</text>
-              <text x="${plotLeft - 10}" y="${plotBottom + 4}" text-anchor="end" fill="var(--text-muted)" font-size="11">0</text>
+              <line x1="${plotLeft}" y1="${plotBottom}" x2="${plotRight}" y2="${plotBottom}" stroke="var(--border-strong)" stroke-width="1"/>
+              <text x="${plotLeft - 10}" y="${plotTop + 4}" text-anchor="end" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10.5">${fmt(yMax)}</text>
+              <text x="${plotLeft - 10}" y="${(yMidCoord + 4).toFixed(1)}" text-anchor="end" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10.5">${fmt(yMid)}</text>
+              <text x="${plotLeft - 10}" y="${plotBottom + 4}" text-anchor="end" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="10.5">0</text>
             `;
 
             const pointsSvg = chartPoints
               .map((pt, idx) => {
                 const isPeak = pt.entry.year === peak.year;
                 const halo = isPeak
-                  ? `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="8" fill="var(--accent)" fill-opacity="0.18"/>`
+                  ? `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="8.5" fill="var(--accent)" fill-opacity="0.2"/>`
                   : "";
                 const dot = isPeak
-                  ? `<circle class="pt-dot" data-idx="${idx}" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>`
+                  ? `<circle class="pt-dot" data-idx="${idx}" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="4.4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>`
                   : `<circle class="pt-dot" data-idx="${idx}" cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.4" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>`;
-                const labelColor = isPeak
-                  ? "var(--accent)"
-                  : "var(--text-muted)";
+                const labelColor = isPeak ? "var(--accent)" : "var(--text-muted)";
                 const labelWeight = isPeak ? "600" : "400";
                 return `
                   ${halo}
                   ${dot}
-                  <text class="pt-label" data-idx="${idx}" x="${pt.x.toFixed(1)}" y="260" text-anchor="middle" fill="${labelColor}" font-size="11" font-weight="${labelWeight}">${pt.entry.year}</text>
+                  <text class="pt-label" data-idx="${idx}" x="${pt.x.toFixed(1)}" y="260" text-anchor="middle" fill="${labelColor}" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="${labelWeight}">${pt.entry.year}</text>
                 `;
               })
               .join("");
@@ -1293,15 +1606,13 @@
               <path d="${linePath}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
               <line id="crosshairLine" x1="0" y1="${plotTop}" x2="0" y2="${plotBottom}" stroke="var(--accent)" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3,3" style="opacity:0; pointer-events:none;"/>
               ${pointsSvg}
-              <circle id="activeHalo" cx="0" cy="0" r="10" fill="var(--accent)" fill-opacity="0.2" style="opacity:0; pointer-events:none;"/>
+              <circle id="activeHalo" cx="0" cy="0" r="10.5" fill="var(--accent)" fill-opacity="0.22" style="opacity:0; pointer-events:none;"/>
               <circle id="activeDot" cx="0" cy="0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2.2" style="opacity:0; pointer-events:none;"/>
               <rect id="hitOverlay" x="${plotLeft - 14}" y="0" width="${plotWidth + 28}" height="${H}" fill="transparent" style="cursor:pointer;"/>
             `;
 
             if (pinnedYear !== null) {
-              const found = chartPoints.findIndex(
-                (p) => p.entry.year === pinnedYear
-              );
+              const found = chartPoints.findIndex((p) => p.entry.year === pinnedYear);
               if (found === -1) pinnedYear = null;
             }
 
@@ -1363,13 +1674,11 @@
             const rect = svg.getBoundingClientRect();
             const pxX = (pt.x / W) * rect.width;
             const pxY = (pt.y / H) * rect.height;
-            const tipW = tooltip.offsetWidth || 204;
+            const tipW = tooltip.offsetWidth || 208;
             const stageW = stage.clientWidth;
 
             let left = pxX + 16;
-            if (left + tipW > stageW - 8) {
-              left = pxX - tipW - 16;
-            }
+            if (left + tipW > stageW - 8) left = pxX - tipW - 16;
             if (left < 8) left = 8;
 
             const top = Math.max(8, Math.min(pxY - 24, rect.height - 150));
@@ -1387,9 +1696,7 @@
 
             let activeIdx = hoveredIndex;
             if (activeIdx === null && pinnedYear !== null) {
-              const pIdx = chartPoints.findIndex(
-                (p) => p.entry.year === pinnedYear
-              );
+              const pIdx = chartPoints.findIndex((p) => p.entry.year === pinnedYear);
               if (pIdx !== -1) activeIdx = pIdx;
             }
 
@@ -1434,18 +1741,12 @@
             if (!chartPoints.length) return;
             if (evt.key === "ArrowLeft" || evt.key === "ArrowRight") {
               evt.preventDefault();
-              let currentIdx = chartPoints.findIndex(
-                (p) => p.entry.year === pinnedYear
-              );
+              let currentIdx = chartPoints.findIndex((p) => p.entry.year === pinnedYear);
               if (currentIdx === -1) {
-                currentIdx =
-                  evt.key === "ArrowLeft" ? chartPoints.length - 1 : 0;
+                currentIdx = evt.key === "ArrowLeft" ? chartPoints.length - 1 : 0;
               } else {
                 currentIdx += evt.key === "ArrowRight" ? 1 : -1;
-                currentIdx = Math.max(
-                  0,
-                  Math.min(chartPoints.length - 1, currentIdx)
-                );
+                currentIdx = Math.max(0, Math.min(chartPoints.length - 1, currentIdx));
               }
               pinnedYear = chartPoints[currentIdx].entry.year;
               hoveredIndex = currentIdx;
