@@ -3,9 +3,9 @@
   "sinceYear": 2013,
   "currentYear": 2026,
   "updatedAt": "Dec 19, 2026",
-  "updatedIso": "2026-12-19T13:20:32.375Z",
+  "updatedIso": "2026-12-19T13:28:17.647Z",
   "summary": {
-    "totalContributions": 6976,
+    "totalContributions": 6977,
     "totalStars": 219,
     "totalForks": 69,
     "followers": 279,
@@ -135,8 +135,8 @@
     },
     {
       "year": 2026,
-      "total": 112,
-      "commits": 6,
+      "total": 113,
+      "commits": 7,
       "prs": 0,
       "reviews": 0,
       "issues": 0,
@@ -210,19 +210,22 @@
       "title": "Leveraging React Helmet to Boost the SEO Score for Your React Single Page Applications",
       "link": "https://amrsekilly.com/Leveraging-React-Helmet-to-Boost-the-SEO-Score-for-Your-React-Single-Page-Applications",
       "date": "2023-06-14T00:00:00.000Z",
-      "dateLabel": "Jun 2023"
+      "dateLabel": "Jun 2023",
+      "thumbnail": "https://amrsekilly.com/static/1bbe15f79c530d18d3626ad1a14ebd52/6050d/main.png"
     },
     {
       "title": "My Desk Setup",
       "link": "https://amrsekilly.com/My-Desk-Setup",
       "date": "2022-03-18T00:00:00.000Z",
-      "dateLabel": "Mar 2022"
+      "dateLabel": "Mar 2022",
+      "thumbnail": "https://amrsekilly.com/static/e1c06bd79c98b3048801aac86bfddc75/0ff54/office_setup.jpg"
     },
     {
       "title": "Sending asynchronous requests after leaving a page",
       "link": "https://amrsekilly.com/Sending-asynchronous-requests-after-leaving-a-page",
       "date": "2021-11-28T00:00:00.000Z",
-      "dateLabel": "Nov 2021"
+      "dateLabel": "Nov 2021",
+      "thumbnail": "https://amrsekilly.com/static/d54d321ebb73b3314dfb8ba06810f4dc/6050d/sending-requests-unload.png"
     }
   ],
   "videos": [
@@ -230,19 +233,22 @@
       "title": "ازاي تعدي امتحان AWS Associate Developer Certificate",
       "link": "https://www.youtube.com/watch?v=DfuKwMjTcgQ",
       "date": "2023-03-07T17:52:08.000Z",
-      "dateLabel": "Mar 2023"
+      "dateLabel": "Mar 2023",
+      "thumbnail": "https://i.ytimg.com/vi/DfuKwMjTcgQ/mqdefault.jpg"
     },
     {
       "title": "Recursive Components in React",
       "link": "https://www.youtube.com/watch?v=ZWd1Q0w5TGY",
       "date": "2022-11-21T22:43:57.000Z",
-      "dateLabel": "Nov 2022"
+      "dateLabel": "Nov 2022",
+      "thumbnail": "https://i.ytimg.com/vi/ZWd1Q0w5TGY/mqdefault.jpg"
     },
     {
       "title": "إزاي تكسب ثقة الناس فشركتك As a software engineer",
       "link": "https://www.youtube.com/shorts/7oxz0mOYceE",
       "date": "2022-11-19T18:54:17.000Z",
-      "dateLabel": "Nov 2022"
+      "dateLabel": "Nov 2022",
+      "thumbnail": "https://i.ytimg.com/vi/7oxz0mOYceE/mqdefault.jpg"
     }
   ]
 }

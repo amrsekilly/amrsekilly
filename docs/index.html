@@ -655,14 +655,14 @@
         padding: 0;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 12px;
       }
 
       .content-item {
         display: flex;
-        flex-direction: column;
-        gap: 2px;
-        padding-bottom: 10px;
+        align-items: flex-start;
+        gap: 12px;
+        padding-bottom: 12px;
         border-bottom: 1px solid var(--divider);
       }
 
@@ -671,7 +671,63 @@
         border-bottom: none;
       }
 
-      .content-item a {
+      .thumb-link {
+        position: relative;
+        flex-shrink: 0;
+        width: 104px;
+        aspect-ratio: 16 / 9;
+        border-radius: 7px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--surface-subtle);
+        display: block;
+      }
+
+      .thumb-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.2s ease;
+      }
+
+      .content-item:hover .thumb-img {
+        transform: scale(1.04);
+      }
+
+      .thumb-play {
+        position: absolute;
+        right: 5px;
+        bottom: 5px;
+        width: 22px;
+        height: 16px;
+        border-radius: 4px;
+        background: rgba(13, 17, 23, 0.78);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+
+      .thumb-fallback {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        color: var(--text-muted);
+      }
+
+      .content-body {
+        min-width: 0;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .content-body a {
         font-size: 13px;
         font-weight: 500;
         line-height: 1.4;
@@ -695,6 +751,12 @@
         text-align: center;
         color: var(--text-secondary);
         font-size: 14px;
+      }
+
+      @media (max-width: 480px) {
+        .thumb-link {
+          width: 88px;
+        }
       }
 
       @media (max-width: 720px) {
@@ -1009,25 +1071,51 @@
             })
             .join("");
 
-          function renderFeedList(elId, items) {
+          function renderThumbFallback(kind) {
+            if (kind === "video") {
+              return `<span class="thumb-fallback" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>`;
+            }
+            return `<span class="thumb-fallback" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>`;
+          }
+
+          function renderFeedList(elId, items, kind) {
             const el = document.getElementById(elId);
             if (!items || items.length === 0) {
               el.innerHTML = `<li class="content-item"><span class="content-date">No items available.</span></li>`;
               return;
             }
+            const playBadge =
+              kind === "video"
+                ? `<span class="thumb-play" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>`
+                : "";
             el.innerHTML = items
-              .map(
-                (item) => `
+              .map((item) => {
+                const media = item.thumbnail
+                  ? `<img class="thumb-img" src="${esc(item.thumbnail)}" alt="" loading="lazy" decoding="async" />${playBadge}`
+                  : renderThumbFallback(kind);
+                return `
                 <li class="content-item">
-                  <a dir="auto" href="${esc(item.link)}">${esc(item.title)}</a>
-                  <span class="content-date">${esc(item.dateLabel || "")}</span>
+                  <a class="thumb-link" href="${esc(item.link)}" tabindex="-1" aria-hidden="true">${media}</a>
+                  <div class="content-body">
+                    <a dir="auto" href="${esc(item.link)}">${esc(item.title)}</a>
+                    <span class="content-date">${esc(item.dateLabel || "")}</span>
+                  </div>
                 </li>
-              `
-              )
+              `;
+              })
               .join("");
+
+            el.querySelectorAll(".thumb-img").forEach((img) => {
+              img.addEventListener("error", function () {
+                const wrapper = img.closest(".thumb-link");
+                if (wrapper) {
+                  wrapper.innerHTML = renderThumbFallback(kind);
+                }
+              });
+            });
           }
-          renderFeedList("articlesList", data.articles);
-          renderFeedList("videosList", data.videos);
+          renderFeedList("articlesList", data.articles, "article");
+          renderFeedList("videosList", data.videos, "video");
 
           const svg = document.getElementById("chartSvg");
           const stage = document.getElementById("chartStage");

@@ -40,7 +40,7 @@ Engineering Manager with 10+ years of experience building scalable enterprise we
           <tr><th align="left">Year</th><th align="right">Contributions</th><th align="right">YoY</th></tr>
         </thead>
         <tbody>
-      <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2026-01-01&amp;to=2026-12-31">2026</a></td><td align="right">112</td><td align="right">-62%</td></tr>
+      <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2026-01-01&amp;to=2026-12-31">2026</a></td><td align="right">113</td><td align="right">-62%</td></tr>
       <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2025-01-01&amp;to=2025-12-31">2025</a></td><td align="right">295</td><td align="right">-34%</td></tr>
       <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2024-01-01&amp;to=2024-12-31">2024</a></td><td align="right">445</td><td align="right">+2%</td></tr>
       <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2023-01-01&amp;to=2023-12-31">2023</a></td><td align="right">435</td><td align="right">-36%</td></tr>

@@ -592,6 +592,42 @@ ${repoRows}
 </table>`;
 }
 
+function extractAttr(block, tagName, attrName) {
+  const re = new RegExp(
+    `<${tagName}\\b[^>]*\\b${attrName}=["']([^"']+)["'][^>]*\\/?>`,
+    "i"
+  );
+  const match = block.match(re);
+  return match ? decodeXmlEntities(match[1]) : "";
+}
+
+async function fetchOgImage(articleUrl) {
+  try {
+    const res = await fetch(articleUrl, {
+      headers: { "User-Agent": `${USERNAME}-profile-updater` },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return "";
+    const html = await res.text();
+    const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
+    for (const key of ["og:image", "twitter:image"]) {
+      for (const tag of metaTags) {
+        const isMatch =
+          /\b(?:property|name)=["']([^"']+)["']/i.exec(tag)?.[1]?.toLowerCase() ===
+          key;
+        if (!isMatch) continue;
+        const content = /\bcontent=["']([^"']+)["']/i.exec(tag)?.[1];
+        if (content) {
+          return new URL(decodeXmlEntities(content), articleUrl).href;
+        }
+      }
+    }
+    return "";
+  } catch {
+    return "";
+  }
+}
+
 async function fetchRssItems(url, kind) {
   const res = await fetch(url, {
     headers: { "User-Agent": `${USERNAME}-profile-updater` },
@@ -616,6 +652,7 @@ async function fetchRssItems(url, kind) {
           link,
           date: Number.isNaN(dateObj.getTime()) ? "" : dateObj.toISOString(),
           dateLabel: formatMonthYear(dateObj),
+          thumbnail: "",
         });
       }
     }
@@ -627,12 +664,17 @@ async function fetchRssItems(url, kind) {
       const dateStr =
         extractTag(block, "published") || extractTag(block, "updated");
       const dateObj = new Date(dateStr);
+      const videoId = extractTag(block, "yt:videoId");
+      const thumbnail = videoId
+        ? `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`
+        : extractAttr(block, "media:thumbnail", "url");
       if (title && link) {
         items.push({
           title,
           link,
           date: Number.isNaN(dateObj.getTime()) ? "" : dateObj.toISOString(),
           dateLabel: formatMonthYear(dateObj),
+          thumbnail,
         });
       }
     }
@@ -721,9 +763,23 @@ async function main() {
   try {
     const blogItems = await fetchRssItems(BLOG_FEED_URL, "blog");
     if (blogItems.length > 0) {
-      articles = blogItems;
-      readme = replaceSection(readme, "BLOG-POSTS", renderHtmlList(blogItems));
-      console.log(`Updated blog section (${blogItems.length} items).`);
+      const prevThumbByLink = new Map(
+        (previousData?.articles || []).map((item) => [item.link, item.thumbnail || ""])
+      );
+      articles = await Promise.all(
+        blogItems.map(async (item) => {
+          const fetched = await fetchOgImage(item.link);
+          return {
+            ...item,
+            thumbnail: fetched || prevThumbByLink.get(item.link) || "",
+          };
+        })
+      );
+      const thumbCount = articles.filter((a) => Boolean(a.thumbnail)).length;
+      readme = replaceSection(readme, "BLOG-POSTS", renderHtmlList(articles));
+      console.log(
+        `Updated blog section (${articles.length} items, ${thumbCount} thumbnails).`
+      );
     } else {
       console.warn("Blog feed returned 0 items; keeping existing content.");
     }
