@@ -40,7 +40,7 @@ Engineering Manager with 10+ years of experience building scalable enterprise we
           <tr><th align="left">Year</th><th align="right">Contributions</th><th align="right">YoY</th></tr>
         </thead>
         <tbody>
-      <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2026-01-01&amp;to=2026-12-31">2026</a></td><td align="right">114</td><td align="right">-61%</td></tr>
+      <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2026-01-01&amp;to=2026-12-31">2026</a></td><td align="right">121</td><td align="right">-59%</td></tr>
       <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2025-01-01&amp;to=2025-12-31">2025</a></td><td align="right">295</td><td align="right">-34%</td></tr>
       <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2024-01-01&amp;to=2024-12-31">2024</a></td><td align="right">445</td><td align="right">+2%</td></tr>
       <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2023-01-01&amp;to=2023-12-31">2023</a></td><td align="right">435</td><td align="right">-36%</td></tr>
@@ -84,9 +84,9 @@ Engineering Manager with 10+ years of experience building scalable enterprise we
     <td width="50%" valign="top">
 <!-- BLOG-POSTS:START -->
 <ul>
-  <li><a dir="auto" href="https://amrsekilly.com/Leveraging-React-Helmet-to-Boost-the-SEO-Score-for-Your-React-Single-Page-Applications">Leveraging React Helmet to Boost the SEO Score for Your React Single Page Applications</a> <sub>Jun&#160;2023</sub></li>
-  <li><a dir="auto" href="https://amrsekilly.com/My-Desk-Setup">My Desk Setup</a> <sub>Mar&#160;2022</sub></li>
-  <li><a dir="auto" href="https://amrsekilly.com/Sending-asynchronous-requests-after-leaving-a-page">Sending asynchronous requests after leaving a page</a> <sub>Nov&#160;2021</sub></li>
+  <li><a dir="auto" href="https://amrsekilly.com/writing/react-helmet-seo/">Leveraging React Helmet to Boost the SEO Score for Your React Single Page Applications</a> <sub>Jun&#160;2023</sub></li>
+  <li><a dir="auto" href="https://amrsekilly.com/writing/my-desk-setup/">My Desk Setup</a> <sub>Mar&#160;2022</sub></li>
+  <li><a dir="auto" href="https://amrsekilly.com/writing/sendbeacon-on-page-unload/">Sending asynchronous requests after leaving a page</a> <sub>Nov&#160;2021</sub></li>
 </ul>
 <!-- BLOG-POSTS:END -->
 <sub><a href="https://amrsekilly.com">All articles →</a></sub>

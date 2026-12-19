@@ -3,9 +3,9 @@
   "sinceYear": 2013,
   "currentYear": 2026,
   "updatedAt": "Dec 19, 2026",
-  "updatedIso": "2026-12-19T14:31:27.858Z",
+  "updatedIso": "2026-12-19T14:39:21.334Z",
   "summary": {
-    "totalContributions": 6978,
+    "totalContributions": 6985,
     "totalStars": 219,
     "totalForks": 69,
     "followers": 279,
@@ -135,8 +135,8 @@
     },
     {
       "year": 2026,
-      "total": 114,
-      "commits": 8,
+      "total": 121,
+      "commits": 15,
       "prs": 0,
       "reviews": 0,
       "issues": 0,
@@ -208,24 +208,24 @@
   "articles": [
     {
       "title": "Leveraging React Helmet to Boost the SEO Score for Your React Single Page Applications",
-      "link": "https://amrsekilly.com/Leveraging-React-Helmet-to-Boost-the-SEO-Score-for-Your-React-Single-Page-Applications",
+      "link": "https://amrsekilly.com/writing/react-helmet-seo/",
       "date": "2023-06-14T00:00:00.000Z",
       "dateLabel": "Jun 2023",
-      "thumbnail": "https://amrsekilly.com/static/1bbe15f79c530d18d3626ad1a14ebd52/6050d/main.png"
+      "thumbnail": "https://amrsekilly.com/images/writing/react-helmet-seo/main.png"
     },
     {
       "title": "My Desk Setup",
-      "link": "https://amrsekilly.com/My-Desk-Setup",
+      "link": "https://amrsekilly.com/writing/my-desk-setup/",
       "date": "2022-03-18T00:00:00.000Z",
       "dateLabel": "Mar 2022",
-      "thumbnail": "https://amrsekilly.com/static/e1c06bd79c98b3048801aac86bfddc75/0ff54/office_setup.jpg"
+      "thumbnail": "https://amrsekilly.com/images/writing/my-desk-setup/office_setup.jpg"
     },
     {
       "title": "Sending asynchronous requests after leaving a page",
-      "link": "https://amrsekilly.com/Sending-asynchronous-requests-after-leaving-a-page",
+      "link": "https://amrsekilly.com/writing/sendbeacon-on-page-unload/",
       "date": "2021-11-28T00:00:00.000Z",
       "dateLabel": "Nov 2021",
-      "thumbnail": "https://amrsekilly.com/static/d54d321ebb73b3314dfb8ba06810f4dc/6050d/sending-requests-unload.png"
+      "thumbnail": "https://amrsekilly.com/images/writing/sendbeacon-on-page-unload/sending-requests-unload.png"
     }
   ],
   "videos": [
