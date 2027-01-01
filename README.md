@@ -30,7 +30,7 @@ Engineering Manager with 10+ years of experience building scalable enterprise we
 <!-- METRICS-BREAKDOWN:START -->
 <table>
   <tr>
-    <th align="left">Annual Contributions (2016&#8211;2026)</th>
+    <th align="left">Annual Contributions (2017&#8211;2027)</th>
     <th align="left">Top Open-Source Repositories</th>
   </tr>
   <tr>
@@ -40,7 +40,8 @@ Engineering Manager with 10+ years of experience building scalable enterprise we
           <tr><th align="left">Year</th><th align="right">Contributions</th><th align="right">YoY</th></tr>
         </thead>
         <tbody>
-      <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2026-01-01&amp;to=2026-12-31">2026</a></td><td align="right">255</td><td align="right">-14%</td></tr>
+      <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2027-01-01&amp;to=2027-12-31">2027</a></td><td align="right">0</td><td align="right">-100%</td></tr>
+      <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2026-01-01&amp;to=2026-12-31">2026</a></td><td align="right">270</td><td align="right">-8%</td></tr>
       <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2025-01-01&amp;to=2025-12-31">2025</a></td><td align="right">295</td><td align="right">-34%</td></tr>
       <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2024-01-01&amp;to=2024-12-31">2024</a></td><td align="right">445</td><td align="right">+2%</td></tr>
       <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2023-01-01&amp;to=2023-12-31">2023</a></td><td align="right">435</td><td align="right">-36%</td></tr>
@@ -50,7 +51,6 @@ Engineering Manager with 10+ years of experience building scalable enterprise we
       <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2019-01-01&amp;to=2019-12-31">2019</a> <sup>Peak</sup></td><td align="right">1,240</td><td align="right">+48%</td></tr>
       <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2018-01-01&amp;to=2018-12-31">2018</a></td><td align="right">840</td><td align="right">-11%</td></tr>
       <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2017-01-01&amp;to=2017-12-31">2017</a></td><td align="right">946</td><td align="right">+19%</td></tr>
-      <tr><td><a href="https://github.com/amrsekilly?tab=overview&amp;from=2016-01-01&amp;to=2016-12-31">2016</a></td><td align="right">798</td><td align="right">-6%</td></tr>
         </tbody>
       </table>
     </td>
